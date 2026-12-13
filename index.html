@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Class LMS questionnaire</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f6fb;color:#22213e;font:16px/1.45 "Segoe UI",system-ui,sans-serif}
+main{max-width:730px;margin:auto;padding:28px 16px 48px}
+header{background:#302661;color:white;border-radius:24px;padding:30px;position:relative;overflow:hidden}
+header svg{position:absolute;width:29%;right:3%;top:9%}
+h1{font-size:clamp(26px,5vw,37px);letter-spacing:-.04em;line-height:1.08;margin:10px 0}
+small{font-size:11px;letter-spacing:.16em;font-weight:750;color:#c8bcff}
+p{color:#605e76;font-size:14px;margin:6px 0}
+header p{color:#eeeaff;width:68%}
+progress{width:100%;height:6px;border:0;background:#564b85;border-radius:10px;overflow:hidden;accent-color:#8ce4c8}
+progress::-webkit-progress-bar{background:#564b85}
+progress::-webkit-progress-value{background:#8ce4c8}
+#count{display:block;margin-top:22px;font-size:13px;color:#dcd6ff}
+section,footer{background:white;border:1px solid #e5e3ef;border-radius:20px;margin-top:16px;padding:0 24px;box-shadow:0 4px 12px #23145204}
+article{padding:22px 0;min-width:0}
+article+article{border-top:1px solid #eeedf5}
+h2{display:flex;gap:12px;font-size:17px;font-weight:630;line-height:1.4;margin:0 0 13px;align-items:baseline}
+b{font-size:13px;color:#6241bb;background:#f0ecff;padding:5px 7px;border-radius:8px;flex:none}
+input,textarea,button{font:inherit;color:inherit}
+input[type=number],textarea{width:100%;display:block;background:#fcfcff;padding:12px;border:1px solid #d7d5e5;border-radius:11px;resize:vertical}
+:focus-visible,label:focus-within{outline:3px solid #9579ef;outline-offset:2px}
+.choices{display:flex;gap:8px;flex-wrap:wrap}
+.choices label,.file{position:relative;flex:1;cursor:pointer}
+.choices span,.file{display:flex;justify-content:center;align-items:center;gap:7px;min-height:48px;padding:10px;border-radius:12px;border:1px solid #dcd9e9;font-size:15px;font-weight:550}
+.choices input,#logo{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}
+.choices span:before{content:"";width:16px;height:16px;border:1px solid #aaa6c1;border-radius:6px;display:grid;place-content:center;font-size:13px}
+.choices input:checked+span{background:#f2efff;color:#5033a1;border-color:#7452ce}
+.choices input:checked+span:before{content:"✓";background:#6948c7;color:white;border-color:#6948c7}
+details{margin-top:8px}
+summary,button{cursor:pointer;color:#6042b2;font-weight:600;font-size:14px}
+summary{list-style:none;padding:7px 0;width:fit-content}
+summary::-webkit-details-marker{display:none}
+summary:before{content:"+ ";font-size:16px}
+details[open] summary:before{content:"− "}
+.file{background:#faf9ff;color:#5940a9;border:1.5px dashed #ad9cdd;min-height:78px}
+img{max-width:100%;max-height:140px;margin-top:12px;border-radius:10px}
+button{border:0;background:none;min-height:44px}
+footer{padding:22px;text-align:center}
+#send{width:100%;background:#087757;color:white;font-size:17px;border-radius:12px;padding:15px;margin:12px 0 4px}
+#send:hover{background:#065e46}
+#message{margin-top:8px;font-size:16px;text-align:left}
+#status,#filename{overflow-wrap:anywhere;color:#50369d}
+[hidden]{display:none!important}
+@media(max-width:540px){
+main{padding:12px 10px 32px}header{padding:21px 17px}header svg{width:28%;top:13%;right:2%}
+section,footer{padding:0 15px}footer{padding-block:16px}h2{font-size:16px;gap:9px}
+.choices span{padding:9px 5px;font-size:14px;gap:5px}
+.pay label{flex-basis:100%}header p{width:100%;margin-top:18px}h1{font-size:clamp(21px,6.3vw,30px)}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<svg aria-hidden="true" viewBox="0 0 200 190" fill="none">
+<circle cx="101" cy="94" r="81" fill="#43377c"/>
+<path d="M17 133l97-27 65 23-96 32z" fill="#46bfa7"/>
+<path d="M17 133v14l66 29 96-32v-15l-96 32z" fill="#72e1c4"/>
+<path d="M84 163l91-30v8l-91 30z" fill="#fff"/>
+<path d="M31 107l87-21 53 24v15l-89 28-51-24z" fill="#ffb96b"/>
+<path d="M31 107l87-21 53 24-89 27z" fill="#ffdc96"/>
+<path d="M35 113l44 21v13l-44-21z" fill="#fff"/>
+<path d="M52 63v37q48 37 97-1V62" fill="#9277ef"/>
+<path d="M8 54l91-37 94 36-94 38z" fill="#c6b6ff"/>
+<path d="M99 54l65 16v30" stroke="#ffd57d" stroke-width="5" stroke-linecap="round"/>
+<path d="M164 91l-7 21h14zM27 11l3 10 10 3-10 3-3 10-3-10-10-3 10-3zM176 12l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#ffdc96"/>
+</svg>
+<small>CLASS SETUP</small>
+<h1>Your LMS<br>questionnaire</h1>
+<p>Tell us what you need for your online classes. Skip anything you’re unsure about.</p>
+<span id="count">0 of 9 answered</span>
+<progress max="9" value="0" aria-labelledby="count"></progress>
+</header>
+<form>
+<section id="classes"></section>
+<section id="features"></section>
+<section id="payments"></section>
+<section><article>
+<h2><b>09</b>Class logo (optional)</h2>
+<label class="file">↑ Choose a logo image<input type="file" id="logo" accept="image/*"></label>
+<div id="preview" hidden><img alt="Class logo preview"><p id="filename"></p><button type="button" id="remove">Remove logo</button></div>
+<p>This preview stays on your device. Attach the image separately in the WhatsApp chat.</p>
+</article></section>
+<footer>
+<p>Review your answers in WhatsApp and tap Send.</p>
+<strong>+94 70 440 0430</strong>
+<button id="send">Continue to WhatsApp ↗</button>
+<button type="button" id="copy">Copy answers</button>
+<p role="status" id="status"></p>
+<textarea readonly hidden id="message" rows="10" aria-label="Answers to copy"></textarea>
+</footer>
+</form>
+</main>
+<script>
+const $=s=>document.querySelector(s), form=$('form');
+const questions=['How many students will use the LMS?','Which class batches do you teach?','Do you need recorded video lessons?','Do you need PDF study materials?','Do you need online examinations?','Do you need attendance tracking?','Do you want online payments or manual bank transfers?','Should unpaid students be restricted from lessons?'];
+const labels=['Students','Class batches','Recorded video lessons','PDF study materials','Online examinations','Attendance tracking','Payment methods','Restrict unpaid students','Class logo'];
+questions.forEach((q,i)=>{
+ const a=document.createElement('article');
+ const choices=i===6?['Online payments','Manual bank transfers']:['Yes','No'];
+ let field=i===0?'<input aria-labelledby="q0" type="number" min="1" step="1" inputmode="numeric" placeholder="e.g. 120">':i===1?'<textarea aria-labelledby="q1" rows="2" placeholder="e.g. Grade 10 – Saturday, Grade 11 – Sunday"></textarea>':
+ '<div class="choices '+(i===6?'pay':'')+'" role="group" aria-labelledby="q'+i+'">'+choices.map(c=>'<label><input type="'+(i===6?'checkbox':'radio')+'" name="a'+i+'" value="'+c+'"><span>'+c+'</span></label>').join('')+'</div>';
+ a.innerHTML='<h2 id="q'+i+'"><b>0'+(i+1)+'</b>'+q+'</h2>'+(i===6?'<p>Tick one or both.</p>':'')+field+'<details><summary>Add a note</summary><textarea class="note" rows="2" placeholder="Optional details" aria-label="Note for '+labels[i]+'"></textarea></details>';
+ $(i<2?'#classes':i<6?'#features':'#payments').append(a);
+});
+const logo=$('#logo'),img=$('img');
+let url;
+function preview(){
+ if(url)URL.revokeObjectURL(url);
+ const f=logo.files[0];
+ $('#preview').hidden=!f;
+ img.removeAttribute('src');
+ if(f){img.src=url=URL.createObjectURL(f);$('#filename').textContent=f.name}
+ update();
+}
+logo.onchange=preview;
+$('#remove').onclick=()=>{logo.value='';preview()};
+function answers(){
+ const rows=questions.map((_,i)=>{
+ const a=$('#q'+i).parentElement;
+ const value=i<2?a.querySelector('input,textarea').value.trim():Array.from(a.querySelectorAll(':checked'),x=>x.value).join(', ');
+ const note=a.querySelector('.note').value.trim();
+ return [value,note?'Note: '+note:''].filter(Boolean).join(' — ');
+ });
+ rows.push(logo.files.length?'Selected for separate attachment':'');
+ return rows;
+}
+function update(){
+ const n=answers().filter(Boolean).length;
+ $('progress').value=n;$('#count').textContent=n+' of 9 answered';
+ $('#message').hidden=true;$('#status').textContent='';
+}
+form.oninput=update;
+function summary(){
+ const rows=answers();
+ if(!rows.some(Boolean)){$('#status').textContent='Please answer at least one question or choose a logo.';return ''}
+ return '*LMS questionnaire*\n\n'+rows.map((v,i)=>(i+1)+'. '+labels[i]+': '+(v||'—')).join('\n');
+}
+form.onsubmit=e=>{
+ e.preventDefault();
+ const msg=summary();
+ if(!msg)return;
+ $('#status').textContent=logo.files.length?'Remember to attach your logo in WhatsApp.':'If WhatsApp doesn’t open, copy your answers and paste them into the chat.';
+ window.open('https://wa.me/94704400430?text='+encodeURIComponent(msg),'_blank','noopener,noreferrer');
+};
+$('#copy').onclick=async()=>{
+ if(!form.reportValidity())return;
+ const msg=summary();if(!msg)return;
+ try{await navigator.clipboard.writeText(msg);$('#status').textContent='Answers copied.'}
+ catch{const t=$('#message');t.hidden=false;t.value=msg;t.select();$('#status').textContent='Select and copy the answers below.'}
+};
+window.onpageshow=preview;
+</script>
+</body>
+</html>
