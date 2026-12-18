@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm">
+<link rel="preconnect" href="https://cjmjvpbcldqesbfqgzpb.supabase.co" crossorigin>
 <title>Economics Team · Class portal</title>
 <meta name="theme-color" content="#191a1c">
 <script>
@@ -293,9 +295,6 @@ footer{margin:26px 0;overflow-wrap:anywhere}
 #uploadNote{color:var(--ink);font-weight:600}
 
 #dashboard #exams{background:#777777;border-color:var(--line);color:var(--ink)}
-#examDialog{padding:0;width:min(740px,96vw);max-width:96vw;max-height:92dvh;border:none;border-radius:18px;background:var(--page);color:var(--ink);overscroll-behavior:contain}
-#examDialog::backdrop{background:#0009}
-body:has(#examDialog[open]){overflow:hidden}
 .examTop{position:sticky;top:0;z-index:2;background:#141414;color:white;padding:12px 22px}
 .examTop .posthead{color:white;font-size:18px}
 #examTitle{flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.25}
@@ -322,7 +321,6 @@ body:has(#examDialog[open]){overflow:hidden}
  #examBody,.examTop,#examBody .paper{padding:13px}
  #examBody .optionLine{gap:7px}
  #examBody .optionLine button{padding:8px 12px;margin-right:0}
- #examDialog{max-height:96dvh}
 }
 #examBody progress{width:100%;height:9px;accent-color:#777777}
 .quizNav{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
@@ -332,11 +330,8 @@ body:has(#examDialog[open]){overflow:hidden}
 #examBody button.deleteQuiz{color:var(--ink);border-color:var(--line)}
 #examBody button.deleteQuiz:hover{background:var(--soft);border-color:var(--line)}
 
-#attendanceDialog{width:min(680px,96vw);max-width:96vw;max-height:92dvh;border:0;border-radius:18px;padding:0;color:var(--ink);background:var(--page)}
-#attendanceDialog::backdrop{background:#000a}
 #attendanceTitle{font-size:17px}
 #attendanceStatus{font-size:14px;color:#eee}
-body:has(#attendanceDialog[open]){overflow:hidden}
 #attendanceBody{padding:16px}
 .rollControls,.rollRow{display:flex;align-items:center;flex-wrap:wrap;gap:8px;justify-content:space-between}
 .rollControls input{width:auto;max-width:100%;flex:1 1 155px;background:var(--surface)}
@@ -364,7 +359,7 @@ body:has(#attendanceDialog[open]){overflow:hidden}
 #badge,.avatar{border-radius:999px;background:#777777;color:var(--ink);display:inline-grid;place-items:center;font-weight:750}
 #badge{min-width:22px;padding:3px 6px}
 #board,#board *{min-width:0}
-#quick,#inbox{background:var(--surface);color:var(--ink);border-radius:18px;border:1px solid var(--line)}
+#quick{background:var(--surface);color:var(--ink);border-radius:18px;border:1px solid var(--line)}
 #quick{padding:16px;margin-bottom:14px}
 .avatar{width:39px;height:39px;flex-shrink:0;box-shadow:0 0 0 2px white,0 0 0 3px #777777;margin:3px}
 .identity b{overflow-wrap:anywhere;flex:1}
@@ -393,12 +388,6 @@ body:has(#attendanceDialog[open]){overflow:hidden}
 #dashboard .socialActions button[aria-pressed=true]{color:var(--ink)}
 .socialActions [aria-pressed=true] svg{fill:currentColor}
 .socialActions svg{width:24px;height:24px;flex:none}
-.thread{padding-top:10px}
-.thread div{border-bottom:1px solid var(--line);padding:8px 0;white-space:pre-wrap}
-#dashboard .thread button{margin:5px 0}
-.thread textarea{font-size:16px}
-#inbox{width:min(500px,96vw);max-width:96vw;max-height:88dvh;padding:0;overscroll-behavior:contain}
-#inbox::backdrop{background:#0009}
 .inboxBar{justify-content:space-between;padding:10px 16px;font-size:14px}
 #readAll{text-decoration:underline}
 #alerts button{width:100%;padding:16px 20px;display:grid;gap:5px;text-align:left;border-top:1px solid var(--line);border-radius:0;overflow-wrap:anywhere}
@@ -436,9 +425,6 @@ body:has(#attendanceDialog[open]){overflow:hidden}
 #reportChecks p{font-size:14px;margin:8px 0}
 #reportNote{margin-top:10px}
 @media(max-width:450px){#reports dl{grid-template-columns:1fr;gap:4px}#reports dd{margin-bottom:8px}}
-#payDialog{width:min(640px,96vw);max-width:96vw;max-height:93dvh;background:var(--page);border:0;border-radius:18px;padding:0;color:var(--ink);overscroll-behavior:contain}
-#payDialog::backdrop{background:#000a}
-body:has(#payDialog[open]){overflow:hidden}
 #payBody,.payBar{padding:0 clamp(12px,4vw,22px)}
 .payBar{display:flex;align-items:end;gap:12px}
 .payBar label{flex:1;min-width:0}
@@ -457,9 +443,6 @@ body:has(#payDialog[open]){overflow:hidden}
 .payBadge.Pending{background:var(--soft);color:var(--ink)}
 .payBadge.Declined{color:var(--ink);background:var(--soft)}
 @media(max-width:450px){#payBody dl{grid-template-columns:1fr;gap:4px}#payBody dd{margin-bottom:8px}}
-#settingsPage{padding:0;border:0;color:var(--ink);background:var(--page);width:min(690px,96vw);max-width:96vw;max-height:93dvh;border-radius:20px;overscroll-behavior:contain}
-#settingsPage::backdrop{background:#000a}
-body:has(#settingsPage[open]){overflow:hidden}
 #settingsHeading{font-size:22px}
 #settingStatus{color:#eee;font-size:15px;max-width:100%;overflow-wrap:anywhere}
 #settingsContent{padding:20px}
@@ -509,7 +492,7 @@ body:has(#settingsPage[open]){overflow:hidden}
 #studentBar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 auto 16px}
 #viewContext{font-weight:750;font-size:clamp(18px,4vw,23px);letter-spacing:-.6px}
 #activeBatch{font-weight:650;background:var(--surface);border-radius:24px;padding:7px 14px;font-size:14px}
-#studentBar #year{border-radius:25px;margin:0;padding:9px 14px;max-width:48%;font-size:15px}
+
 #bell{position:relative;margin-left:auto;padding:8px;justify-content:center;background:var(--surface);width:44px;border:1px solid var(--line);border-radius:50%}
 #bell #badge{position:absolute;top:-3px;right:-4px;font-size:11px;min-width:18px}
 #banner{padding:24px 28px;border-radius:20px;margin-bottom:18px}
@@ -668,11 +651,174 @@ input::file-selector-button{background:var(--soft);color:var(--ink);border:1px s
 #dashboard #studyTabs #exams{background:var(--surface);color:var(--ink);border-color:var(--line);display:flex;align-items:center;justify-content:center;gap:8px}
 #dashboard #studyTabs #exams:hover{border-color:var(--edge)}
 #studyTabs svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.75;fill:none;stroke-linejoin:round;stroke-linecap:round}
+
+body.opening{overflow:hidden}
+body.opening>main,body.opening>#econDock{visibility:hidden}
+#startup{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;text-align:center;overflow:auto;padding:24px;color:var(--ink);background:var(--page)}
+#startup .intro{width:min(100%,370px);display:grid;justify-items:center;}
+#startup .chartMark{width:clamp(88px,24vw,112px);height:auto;fill:currentColor}
+#startup .bars{fill:var(--page)}
+#bootText{color:var(--muted);margin:22px 0 0;font-size:15px}
+#startup:not(.failed) #bootText{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
+#bootRetry{margin-top:18px}
+.portalActive main>nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}
+.portalActive main>nav #bell{justify-self:end}
+#batchSlot{display:flex;align-items:center;justify-content:center}
+#batchSlot #year,#batchSlot #activeBatch{box-sizing:border-box;margin:0;min-height:44px;border:1px solid var(--line);border-radius:24px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px;font-weight:650;white-space:nowrap}
+#batchSlot #year{width:auto;padding:8px 14px;cursor:pointer}
+#batchSlot #year:disabled{opacity:.65;cursor:wait}
+#batchSlot #year:hover{border-color:var(--edge)}
+#batchSlot #activeBatch{display:inline-flex;align-items:center;padding:8px 18px}
+@media(max-width:660px){.portalActive main>nav .brandName{display:none}}
+
+
+body:has(#commentsPanel[open]){overflow:hidden}
+#commentsPanel{margin:auto;padding:0;border:0;border-radius:22px;background:var(--surface);color:var(--ink);width:min(510px,94vw);max-width:100%;height:min(680px,82dvh);max-height:95dvh;overflow:hidden}
+#commentsPanel::backdrop{background:#0009}
+#commentsPanel[open]{display:flex;flex-direction:column;animation:commentsEnter .23s ease-out}
+@keyframes commentsEnter{from{opacity:0;transform:translateY(28px)}}
+#commentsPanel header{display:grid;grid-template-columns:46px 1fr 46px;align-items:center;text-align:center;border-bottom:1px solid var(--line);padding:8px;flex:none}
+#commentsTitle{grid-column:2;font-size:17px;margin:0}
+#closeComments{font-size:26px;padding:0;line-height:1}
+#commentContent{flex:1;min-height:0;display:flex;flex-direction:column}
+.commentList{overflow:auto;overscroll-behavior:contain;flex:1;min-height:0;padding:6px 18px}
+.commentEntry{display:flex;gap:13px;align-items:flex-start;padding:14px 0}
+.commentEntry>div{flex:1;min-width:0;overflow-wrap:anywhere;font-size:15px}
+.commentEntry p{white-space:pre-wrap;margin:4px 0 0;line-height:1.45;color:var(--ink)}
+.commentEntry small,.commentEmpty,#commentContent footer small{color:var(--muted)}
+.commentEntry button{padding:0 6px;font-size:12px;color:var(--muted)}
+.commentEntry .avatar,#commentContent form .avatar{height:32px;width:32px;font-size:13px}
+.commentEmpty{text-align:center;margin:15vh 0 0;padding:10px}
+#commentContent footer{margin:0;flex:none;padding:12px 16px max(14px,env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+#commentContent footer small{display:block;text-align:center;margin:0 0 10px;font-size:12px}
+#commentContent form{display:flex;align-items:center;gap:10px;margin:0}
+#commentContent textarea{min-width:0;flex:1;resize:none;border-radius:20px;padding:12px;font-size:16px;line-height:20px;max-height:108px;margin:0}
+#commentContent form button{padding:0;background:var(--action);color:var(--on-action);width:44px;height:44px;border-radius:50%;font-size:23px}
+#commentContent form button:disabled{opacity:.4;cursor:default}
+#commentContent [role=status]:not(:empty){padding:12px;text-align:center}
+@media(max-width:640px){
+ #commentsPanel{margin:auto 0 0;width:100%;border-radius:22px 22px 0 0;height:80dvh}
+ #commentsPanel header{padding:4px 8px}
+}
+@media(prefers-reduced-motion:reduce){#commentsPanel[open]{animation:none}}
+#quick .audience{display:flex;align-items:center;gap:8px;margin:0 0 0 auto;color:var(--muted);font-size:14px}
+#quick #postAudience{width:auto;margin:0;padding:8px 12px;font-size:16px;border-radius:20px;color:var(--ink)}
+
+@media(prefers-reduced-motion:no-preference){
+ body:not(.quietMotion) #dashboard[data-page=profile] #profileArea,
+ body:not(.quietMotion) #dashboard[data-page=reports] #reports,
+ body:not(.quietMotion) #dashboard[data-page=class] #classArea,
+ body:not(.quietMotion) #dashboard[data-page=learn] #learnArea,
+ body:not(.quietMotion) #dashboard[data-page=feed] #banner{animation:tabEnter .16s ease-out}
+ @keyframes tabEnter{from{opacity:.84;transform:translateY(4px)}}
+}
+body.inTool{overflow:hidden}
+body.inTool>main,body.inTool>#econDock{visibility:hidden;pointer-events:none}
+body>section.toolPage{position:fixed;inset:0;z-index:500;overflow:auto;overscroll-behavior:contain;width:100%;height:100%;max-width:none;max-height:none;border:0;border-radius:0;margin:0;padding:0 0 calc(28px + env(safe-area-inset-bottom));background:var(--page);color:var(--ink);box-shadow:none}
+.toolPage>.examTop{padding:calc(8px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left));border-bottom:1px solid var(--line);z-index:5}
+.toolPage>.examTop>*,.toolPage>:not(.examTop){max-width:820px;margin-inline:auto}
+.toolPage .examTop .posthead{justify-content:flex-start;flex-wrap:nowrap;gap:12px}
+.toolPage .examTop .posthead :is(b,strong,h2){margin:0;padding:0;background:none;font-size:clamp(17px,4vw,21px);line-height:1.25;letter-spacing:-.025em;overflow-wrap:anywhere}
+body .toolPage[id] .examTop button.pageBack{order:-1;flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;margin:0;border:0;border-radius:50%;background:#ffffff15;color:white}
+.toolPage .examTop [role=status]:empty{display:none}
+.toolPage #clock{flex:none}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.quietMotion) .toolPage:not([hidden]){animation:openTool .19s ease-out}
+ body:not(.quietMotion) :is(#classPane,#personalPane,#attendanceBody,#payBody,#examBody,#alerts):not([hidden]){animation:showArea .16s ease-out}
+ body:not(.quietMotion) :is(.launchTile,#econDock button,.pageBack,.socialActions button):active{transform:scale(.975)}
+ @keyframes openTool{from{opacity:.65;translate:0 8px}}
+ @keyframes showArea{from{opacity:.65;translate:0 4px}}
+}
+/* Hide scrollbars without changing native scrolling. */
+*{scrollbar-width:none}
+*::-webkit-scrollbar{display:none}
+
+#dashboard #profileArea .identity{flex-direction:column;text-align:center;gap:12px;padding:26px 16px}
+#dashboard #accountBadge,#settingsPage #avatarPreview{width:96px;height:96px;border-radius:50%;font-size:30px;box-shadow:0 0 0 3px var(--surface),0 0 0 4px var(--edge)}
+#accountBadge img,.avatar img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%;min-width:0;min-height:0}
+#accountBadge,.avatar{overflow:hidden}
+#profileArea #accountMobile{display:block;margin:3px 0 5px;font-size:16px;color:#fff;font-variant-numeric:tabular-nums}
+#profileArea #profileRole{opacity:.78}
+.portraitEditor{display:grid;justify-items:center;gap:12px;margin:20px 0 16px;text-align:center}
+.portraitEditor .portraitActions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+#settingsPage .portraitActions button{width:auto;border:1px solid var(--line);border-radius:22px}
+#settingsPage .portraitEditor p{margin:0;font-size:14px;max-width:40ch}
+
+#examBody .quizFeedback{display:grid;gap:3px;margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;line-height:1.45;color:var(--ink);background:var(--soft)}
+#examBody .quizFeedback strong{color:inherit;font-size:.94em}
+#examBody .quizFeedback span{white-space:pre-wrap;overflow-wrap:anywhere}
+#examBody .quizFeedback.correct{background:#123629;border-color:#317c56;color:#99efb9}
+#examBody .quizFeedback.incorrect{background:#411e25;border-color:#a24c57;color:#ffb0b6}
+:root[data-theme=light] #examBody .quizFeedback.correct{background:#ecfaf1;border-color:#90d4a6;color:#116338}
+:root[data-theme=light] #examBody .quizFeedback.incorrect{background:#fff1f1;border-color:#f3aaa9;color:#a21f2c}
+
+#aboutPage{padding:0;outline:none;background:#090909;color:#fff;color-scheme:dark;font-family:"Segoe UI",system-ui,sans-serif;animation:none}
+#aboutPage .scene{isolation:isolate;position:relative;overflow:hidden;margin:0;max-width:none;min-height:max(540px,100dvh);display:flex;flex-direction:column;justify-content:center;background:#0b0b0b}
+#aboutPage .portrait{position:absolute;right:0;top:50%;transform:translateY(-50%);width:max(74vw,89vh);height:auto;max-width:none;z-index:-4;mask-image:linear-gradient(to right,transparent,#000 30%)}
+#aboutPage .scene:before{content:"";position:absolute;inset:0;z-index:-3;background:linear-gradient(90deg,#090909b8,transparent 78%),linear-gradient(0deg,#030303 0%,#05050580 16%,transparent 45%,#0002 80%,#0006)}
+#aboutPage .aboutNav{position:absolute;top:calc(env(safe-area-inset-top) + clamp(18px,4vh,44px));left:6%;right:6%;display:flex;align-items:center;justify-content:space-between}
+#aboutPage .pageBack{width:44px;height:44px;display:grid;place-items:center;background:#111a;border:1px solid #ffffff55;border-radius:50%;padding:0;color:white}
+#aboutPage .pageBack:hover{background:#303030}
+#aboutPage .sealText{font:600 11px/1.3 "Segoe UI",sans-serif;letter-spacing:.24em;display:flex;gap:10px;align-items:center;text-shadow:0 1px 8px #000}
+#aboutPage .bio{width:52%;padding:100px 0 125px;margin-left:9%;text-align:left}
+#aboutPage .eyeline{display:flex;align-items:center;gap:14px;text-transform:uppercase;font-size:11px;font-weight:600;letter-spacing:.31em;color:#f3f3f3}
+#aboutPage .eyeline:before{content:"";width:42px;height:1px;background:#ddd}
+#aboutPage h2{color:#fff;font:400 clamp(66px,min(9vw,14vh),155px)/.9 Georgia,"Times New Roman",serif;letter-spacing:-.055em;margin:24px 0 26px;text-shadow:0 2px 20px #0006}
+#aboutPage h2 em{display:block;font-weight:400;letter-spacing:-.065em}
+#aboutPage .degree{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 12px;color:white;font-size:clamp(14px,1.25vw,19px);font-weight:400;line-height:1.45}
+#aboutPage .degree b{font-size:.84em;letter-spacing:.09em;font-weight:650}
+#aboutPage .degree span{border-left:1px solid #fff7;padding-left:12px}
+#aboutPage .aboutCopy{max-width:40ch;margin:26px 0 0;color:#e5e5e5;font-size:clamp(15px,1.25vw,19px);line-height:1.66;font-weight:400;text-wrap:pretty;text-shadow:0 1px 5px #000}
+#aboutPage .credit{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 22px);left:0;right:0;text-align:center;font-size:10px;letter-spacing:.13em;line-height:1.5;color:#ddd;text-shadow:0 1px 4px black}
+#aboutPage .mist,#aboutPage .sparks{position:absolute;bottom:0;left:0;width:100%;height:30%;z-index:-2;pointer-events:none}
+#aboutPage .sparks{height:56%;z-index:-1}
+#aboutPage .mist{opacity:.89;mask-image:linear-gradient(0deg,#0008,#000 38%,transparent 100%)}
+@media(max-aspect-ratio:1/1){
+ #aboutPage .scene{min-height:max(690px,100dvh);justify-content:flex-start}
+ #aboutPage .portrait{height:100%;width:100%;object-fit:cover;object-position:88% 50%;mask-image:none}
+ #aboutPage .scene:before{background:linear-gradient(180deg,#03030396,#05050576 24%,transparent 46%,transparent 61%,#030303b8 76%,#040404 100%),linear-gradient(90deg,#0006,transparent 88%)}
+ #aboutPage .bio{padding:0;margin:0;position:absolute;left:8%;right:8%;top:13%;bottom:11%;width:auto;display:flex;flex-direction:column;align-items:flex-start}
+ #aboutPage h2{font-size:clamp(56px,min(17vw,9vh),108px);margin:15px 0 18px}
+ #aboutPage .eyeline{font-size:10px}
+ #aboutPage .degree{font-size:14px;gap:3px 8px;text-shadow:0 1px 5px #000}
+ #aboutPage .degree span{padding-left:8px}
+ #aboutPage .aboutCopy{margin-top:auto;font-size:clamp(15px,3.9vw,18px);line-height:1.55}
+ #aboutPage .mist{height:21%;opacity:.6}
+ #aboutPage .credit{bottom:calc(15px + env(safe-area-inset-bottom));letter-spacing:.08em}
+}
+@media(max-width:365px){#aboutPage .degree{flex-direction:column}#aboutPage .degree span{border:0;padding:0}}
+@media(max-height:530px) and (orientation:landscape){
+ #aboutPage .scene{min-height:460px}#aboutPage .bio{padding:80px 0;margin-left:7%}
+ #aboutPage h2{font-size:55px;margin:12px 0}#aboutPage .aboutCopy{font-size:14px;margin-top:10px}
+}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.quietMotion) #aboutPage:not([hidden]) .reveal{animation:inkFade 1s cubic-bezier(.21,.72,.25,1) var(--delay,0s) both}
+ @keyframes inkFade{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:none}}
+}
 </style>
 </head>
-<body>
+<body class="opening">
+<dialog id="commentsPanel" aria-labelledby="commentsTitle">
+ <header><h2 id="commentsTitle">Comments</h2><button type="button" id="closeComments" aria-label="Close comments" autofocus>×</button></header>
+ <div id="commentContent"></div>
+</dialog>
+<div id="startup" aria-label="Economics Team">
+ <div class="intro">
+  <svg class="chartMark" viewBox="0 0 49 49" aria-hidden="true">
+   <rect width="49" height="49" rx="12"/>
+   <g class="bars">
+    <rect x="12" y="26" width="6" height="11" rx="1"/>
+    <rect x="21" y="19" width="6" height="18" rx="1"/>
+    <rect x="31" y="12" width="6" height="25" rx="1"/>
+   </g>
+  </svg>
+  <p id="bootText" role="status" aria-live="polite">Opening your class portal…</p>
+  <button class="primary" id="bootRetry" hidden>Try again</button>
+  <noscript>Please enable JavaScript to use the class portal.</noscript>
+ </div>
+</div>
 <main>
-<nav><div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Economics Team</div><button id="bell" title="Notifications" aria-label="Notifications" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 10a7 7 0 0 1 14 0q0 5 2 7H3q2-2 2-7M9 20q3 3 6 0"/></svg><span id="badge" hidden></span></button></nav>
+<nav><div class="brand" aria-label="Economics Team"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="brandName">Economics Team</span></div><div id="batchSlot" hidden><span id="activeBatch"></span><select id="year" aria-label="Viewing batch" hidden><option value="2027">2027 A/L</option><option value="2028">2028 A/L</option><option value="2029">2029 A/L</option></select></div><button id="bell" title="Notifications" aria-label="Notifications" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 10a7 7 0 0 1 14 0q0 5 2 7H3q2-2 2-7M9 20q3 3 6 0"/></svg><span id="badge" hidden></span></button></nav>
 <section id="access">
 <div class="hero">
 <canvas width="720" height="600" aria-hidden="true"></canvas>
@@ -701,7 +847,7 @@ input::file-selector-button{background:var(--soft);color:var(--ink);border:1px s
 </div>
 </section>
 <section id="dashboard" hidden>
-<div id="studentBar" hidden><strong id="viewContext"></strong><span id="activeBatch"></span><select id="year" aria-label="Viewing batch"><option value="2027">2027 A/L</option><option value="2028">2028 A/L</option><option value="2029">2029 A/L</option></select></div><div class="banner" id="banner">
+<div id="studentBar" hidden><strong id="viewContext"></strong></div><div class="banner" id="banner">
  <div><div class="eyebrow" id="roleName"></div><h1 id="greeting"></h1>
  <p id="className"></p><p id="progress"></p></div>
  <div id="meter" hidden><strong id="percent"></strong></div>
@@ -727,9 +873,10 @@ input::file-selector-button{background:var(--soft);color:var(--ink);border:1px s
  <button id="declines">Declined history</button>
  </div></div></section>
 <section id="profileArea" class="categoryPanel" hidden>
-<div class="identity"><span id="accountBadge"></span><div><strong id="accountTitle"></strong><small id="profileRole"></small></div></div>
+<div class="identity"><span id="accountBadge"></span><div><strong id="accountTitle"></strong><span id="accountMobile" hidden></span><small id="profileRole"></small></div></div>
 <button id="settingsButton" class="launchTile"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h5m5 0h8M3 12h10m5 0h3M3 18h5m5 0h8M8 4h5v4H8zM13 10h5v4h-5zM8 16h5v4H8z"/></svg></span><span><b id="profileSettings">Settings</b><small>Theme, class details and preferences</small></span></button>
 <button id="profileBell" class="launchTile"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 10a7 7 0 0 1 14 0q0 5 2 7H3q2-2 2-7M9 20q3 3 6 0"/></svg></span><span><b>Notifications</b><small>Class updates and unread activity</small></span></button>
+<button id="openAbout" class="launchTile"><span><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.5"/></svg></span><span><b>About</b><small>Thimeth Perera · A/L Economics</small></span></button>
 <button id="reload" class="launchTile"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></span><span><b>Refresh</b><small>Reload the dashboard</small></span></button>
 <footer><strong>Signed-in account</strong><p id="accountId"></p></footer><button id="logout" hidden>Log out</button></section>
 <button id="reportButton" hidden>Reports</button><section hidden id="reports" aria-labelledby="reportTitle">
@@ -765,7 +912,7 @@ input::file-selector-button{background:var(--soft);color:var(--ink);border:1px s
  <div class="toolbar"><h2 id="sectionTitle">Class board</h2>
  <select id="filter" aria-label="Filter posts"><option value="">All posts</option><option>Lesson</option><option value="Question" hidden>Written quizzes</option><option>Announcement</option></select></div>
  <form id="quick" hidden>
- <div class="identity"><span class="avatar" id="quickAvatar"></span><b id="quickName"></b><small id="quickBatch"></small></div>
+ <div class="identity"><span class="avatar" id="quickAvatar"></span><b id="quickName"></b><label class="audience">Post to <select id="postAudience"><option id="quickBatch" value="batch">Current batch</option><option value="all">All batches</option></select></label></div>
  <textarea id="caption" required rows="2" maxlength="8000" aria-label="Post caption" placeholder="Share an update with your class…"></textarea>
  <div class="qualityRow"><label for="photoQuality">Photo quality</label><select id="photoQuality"><option value="compact">Fast · smaller file</option><option value="detail">Detail · charts &amp; text</option></select></div>
  <img id="photoPreview" alt="Selected class photo" hidden>
@@ -781,24 +928,41 @@ input::file-selector-button{background:var(--soft);color:var(--ink);border:1px s
 </div>
 
 </section>
-</main><nav id="econDock" aria-label="Main sections" hidden><div class="dockItems"><button id="dockFeed" data-page="feed"><span class="iconPlate"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h15v15a2 2 0 0 0 4 0V8h-4M3 4v15a2 2 0 0 0 2 2h15M6 13l3-3 2 1 4-4m-3 0h3v3M6 17h8"/></svg></span><span>Feed</span></button><button id="dockLearn" data-page="learn"><span class="iconPlate"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14M5 14v-3m4 3V8m6 2 4-1m-4 5 4-1"/></svg></span><span>Learn</span></button><button id="dockClass" data-page="class"><span class="iconPlate"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 9l10-6 10 6H2Zm3 3v5m5-5v5m4-5v5m5-5v5M3 20h18"/></svg></span><span id="pendingCount" hidden></span><span>Class</span></button><button id="dockReports" data-page="reports"><span class="iconPlate"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 21h18M5 17v-3m6 3V9m6 8v-5M3 10l6-6 5 3 6-5m-5 0h5v5"/></svg></span><span>Reports</span></button><button id="dockProfile" data-page="profile"><span class="iconPlate"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20ZM9 9a3 3 0 1 0 6 0 3 3 0 0 0-6 0ZM5 19q2-5 7-5t7 5"/></svg></span><span>Profile</span></button></div></nav>
-<dialog id="inbox" aria-labelledby="inboxTitle">
- <div class="examTop"><div class="posthead"><b id="inboxTitle">Notifications</b><button id="dismissInbox">Close</button></div></div>
+</main><nav id="econDock" aria-label="Main sections" hidden><div class="dockItems"><button id="dockLearn" data-page="learn"><span class="iconPlate"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14M5 14v-3m4 3V8m6 2 4-1m-4 5 4-1"/></svg></span><span>Learn</span></button><button id="dockFeed" data-page="feed"><span class="iconPlate"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h15v15a2 2 0 0 0 4 0V8h-4M3 4v15a2 2 0 0 0 2 2h15M6 13l3-3 2 1 4-4m-3 0h3v3M6 17h8"/></svg></span><span>Feed</span></button><button id="dockClass" data-page="class"><span class="iconPlate"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 9l10-6 10 6H2Zm3 3v5m5-5v5m4-5v5m5-5v5M3 20h18"/></svg></span><span id="pendingCount" hidden></span><span>Class</span></button><button id="dockReports" data-page="reports"><span class="iconPlate"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 21h18M5 17v-3m6 3V9m6 8v-5M3 10l6-6 5 3 6-5m-5 0h5v5"/></svg></span><span>Reports</span></button><button id="dockProfile" data-page="profile"><span class="iconPlate"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20ZM9 9a3 3 0 1 0 6 0 3 3 0 0 0-6 0ZM5 19q2-5 7-5t7 5"/></svg></span><span>Profile</span></button></div></nav>
+<section hidden class="toolPage" tabindex="-1" id="aboutPage" aria-labelledby="aboutTitle">
+ <div class="scene">
+  <img class="portrait" alt="Thimeth Perera" decoding="async" data-photo="about-teacher.png">
+  <canvas class="mist" aria-hidden="true"></canvas><canvas class="sparks" aria-hidden="true"></canvas>
+  <div class="aboutNav">
+   <button type="button" class="pageBack" id="aboutBack" aria-label="Back to Profile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+   <span class="sealText"><svg width="20" height="20" viewBox="0 0 20 20" fill="white" aria-hidden="true"><path d="M1 19v-7h4v7zm7 0V7h4v12zm7 0V1h4v18z"/></svg>ECONOMICS</span>
+  </div>
+  <div class="bio">
+   <div class="eyeline reveal">Your teacher</div>
+   <h2 id="aboutTitle" class="reveal" style="--delay:.14s">Thimeth <em>Perera</em></h2>
+   <div class="degree reveal" style="--delay:.34s"><b>BBSc (HONS)</b><span>University of Moratuwa</span></div>
+   <p class="aboutCopy reveal" style="--delay:.54s">Why do prices rise? What makes people spend or save? Explore the choices behind everyday life with Thimeth Perera in A/L Economics.</p>
+  </div>
+  <div class="credit reveal" style="--delay:.78s">Made by ImeshEdits &nbsp; · &nbsp; Copyright © 2026</div>
+ </div>
+</section>
+<section hidden class="toolPage" tabindex="-1" id="inbox" aria-labelledby="inboxTitle">
+ <div class="examTop"><div class="posthead"><b id="inboxTitle">Notifications</b><button class="pageBack" type="button" aria-label="Back" title="Back" id="dismissInbox"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button></div></div>
  <div class="inboxBar"><span id="inboxState" role="status"></span><button id="readAll">Mark all as read</button></div>
  <div id="alerts"></div>
-</dialog>
+</section>
 
-<dialog id="payDialog" aria-labelledby="payTitle">
+<section hidden class="toolPage" tabindex="-1" id="payDialog" aria-labelledby="payTitle">
  <div class="examTop">
-  <div class="posthead"><strong id="payTitle">Payments</strong><button id="payClose">Close</button></div>
+  <div class="posthead"><strong id="payTitle">Payments</strong><button class="pageBack" type="button" aria-label="Back" title="Back" id="payClose"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button></div>
   <div id="payStatus" role="status"></div>
  </div>
  <div class="payBar"><label>Fee month<input id="payMonth" type="month" required></label><button id="payRefresh">Refresh</button></div>
  <div id="payBody" class="classDetails"></div>
-</dialog>
-<dialog id="settingsPage" aria-labelledby="settingsHeading">
+</section>
+<section hidden class="toolPage" tabindex="-1" id="settingsPage" aria-labelledby="settingsHeading">
  <div class="examTop">
-  <div class="posthead"><h2 id="settingsHeading">Settings</h2><button id="closeSettings">Close</button></div>
+  <div class="posthead"><h2 id="settingsHeading">Settings</h2><button class="pageBack" type="button" aria-label="Back" title="Back" id="closeSettings"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button></div>
   <p id="settingStatus" role="status"></p>
   <button id="retrySettings" hidden>Reload settings</button>
  </div>
@@ -852,7 +1016,15 @@ input::file-selector-button{background:var(--soft);color:var(--ink);border:1px s
    <form id="preferences">
     <div class="settingCard">
      <h3>My account</h3>
+     <div class="portraitEditor">
+      <span class="avatar" id="avatarPreview" aria-hidden="true"></span>
+      <input type="file" id="avatarFile" hidden accept="image/jpeg,image/png,image/webp" aria-label="Choose profile picture">
+      <div class="portraitActions"><button type="button" id="chooseAvatar" class="primary">Choose photo</button><button type="button" id="removeAvatar" hidden>Remove</button></div>
+      <p class="muted">Your picture appears beside your comments, including past comments. Everyone who can see the post can see it.</p>
+     </div>
      <p id="identity"></p>
+     <label>Mobile number<input id="myMobile" type="tel" autocomplete="tel" maxlength="24" placeholder="Optional" aria-describedby="mobileNote"></label>
+     <p class="muted" id="mobileNote">Only you can see this number on your profile.</p>
      <label>Display name<input id="displayName" maxlength="60" placeholder="Use my first name"></label>
      <p class="muted">This changes your greeting. Keep using your registered full name and batch to log in.</p>
     </div>
@@ -866,20 +1038,20 @@ input::file-selector-button{background:var(--soft);color:var(--ink);border:1px s
    </form>
   </div>
  </div>
-</dialog>
-<dialog id="attendanceDialog" aria-labelledby="attendanceTitle">
- <div class="examTop"><div class="posthead"><strong id="attendanceTitle">Attendance</strong><button id="closeAttendance">Close</button></div>
+</section>
+<section hidden class="toolPage" tabindex="-1" id="attendanceDialog" aria-labelledby="attendanceTitle">
+ <div class="examTop"><div class="posthead"><strong id="attendanceTitle">Attendance</strong><button class="pageBack" type="button" aria-label="Back" title="Back" id="closeAttendance"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button></div>
  <div id="attendanceStatus" role="status"></div></div>
  <div id="scanner" hidden><video id="camera" muted playsinline></video><button id="stopScanner">Stop camera</button></div>
  <div id="attendanceBody"></div>
-</dialog>
-<dialog id="examDialog" aria-labelledby="examTitle">
+</section>
+<section hidden class="toolPage" tabindex="-1" id="examDialog" aria-labelledby="examTitle">
  <div class="examTop">
-  <div class="posthead"><strong id="examTitle"></strong><span id="clock" hidden></span><button id="exitExams">Close</button></div>
+  <div class="posthead"><strong id="examTitle"></strong><span id="clock" hidden></span><button class="pageBack" type="button" aria-label="Back" title="Back" id="exitExams"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button></div>
   <div role="status" id="examStatus"></div>
  </div>
  <div id="examBody"></div>
-</dialog>
+</section>
 <script>
 // Paste only your Supabase project URL and publishable key here.
 const projectUrl = "https://cjmjvpbcldqesbfqgzpb.supabase.co";
@@ -887,6 +1059,155 @@ const publishableKey = "sb_publishable_Xzo9UTdIEwTw_LZgelGYYA_TuGIL_5V";
 let client;
 
 const get = id => document.getElementById(id);
+// Tool pages share the signed-in session and keep the underlying tab at its scroll position.
+let currentTool=null,returnFocus=null,popping=false,historyPending=false;
+const portalTitle=document.title;
+function pushTool(){
+ if(!currentTool||historyPending)return;
+ try{history.pushState({econTool:currentTool.id},'','')}catch{}
+}
+function enterTool(page){
+ if(currentTool===page)return;
+ if(currentTool)return;
+ returnFocus=document.activeElement;
+ currentTool=page;
+ const titles={aboutPage:'About',inbox:'Notifications',payDialog:'Payments',settingsPage:page.classList.contains('classOnly')?'Class details':'Settings',attendanceDialog:'Attendance',examDialog:'Quizzes'};
+ document.title=titles[page.id]+' · Economics Team';
+ document.body.classList.add('inTool');
+ page.hidden=false;
+ page.scrollTop=0;
+ page.focus({preventScroll:true});
+ pushTool();
+}
+function exitTool(page){
+ if(currentTool!==page)return;
+ if(page.id==='aboutPage')stopAbout();
+ page.hidden=true;
+ currentTool=null;
+ document.body.classList.remove('inTool');
+ document.title=portalTitle;
+ if(returnFocus?.isConnected)returnFocus.focus({preventScroll:true});
+ returnFocus=null;
+ if(!popping&&history.state?.econTool===page.id){
+  historyPending=true;
+  history.back();
+ }
+}
+window.addEventListener('popstate',()=>{
+ if(historyPending){historyPending=false;if(currentTool)pushTool();return}
+ if(!currentTool){
+  if(history.state?.econTool)history.replaceState(null,'');
+  return;
+ }
+ popping=true;
+ try{currentTool.querySelector('.pageBack').click()}finally{popping=false}
+ if(currentTool)pushTool();
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&currentTool&&!e.defaultPrevented){
+  e.preventDefault();currentTool.querySelector('.pageBack').click();
+ }
+});
+// The portrait stays still. Only the low-resolution mist and the small motes move.
+let stopAbout=()=>{};
+function startAbout(){
+ stopAbout();
+ const page=get('aboutPage'),image=page.querySelector('.portrait');
+ // Paint the supplied portrait once and reuse it on later visits.
+ if(!image.hasAttribute('src')&&!image.dataset.pending&&image.tagName==='IMG'){
+  image.dataset.pending='true';
+  const source=image.dataset.photo;
+  const paint=async()=>{
+   try{
+    const response=await fetch(source);
+    if(!response.ok)throw Error('Portrait unavailable');
+    const photo=await createImageBitmap(await response.blob());
+    const layer=document.createElement('canvas');
+    layer.width=photo.width;layer.height=photo.height;
+    layer.className='portrait';layer.setAttribute('role','img');layer.setAttribute('aria-label',image.alt);
+    layer.getContext('2d').drawImage(photo,0,0);photo.close();
+    image.replaceWith(layer);
+   }catch{image.src=source}
+  };
+  if(window.createImageBitmap&&(source.startsWith('data:')||location.protocol!=='file:'))paint();
+  else image.src=source;
+ }
+ const fog=page.querySelector('.mist'),stars=page.querySelector('.sparks');
+ const f=fog.getContext('2d'),s=stars.getContext('2d');
+ if(!f||!s)return;
+ const reduce=window.matchMedia?.('(prefers-reduced-motion: reduce)');
+ let frame=0,last=-100,began=performance.now(),pixels,points;
+ const grid=Float32Array.from({length:65536},()=>Math.random());
+ function noise(x,y){
+  const a=Math.floor(x),b=Math.floor(y),i=a&255,j=(a+1)&255,k=(b&255)<<8,l=((b+1)&255)<<8;
+  x-=a;y-=b;x=x*x*(3-2*x);y=y*y*(3-2*y);
+  return (grid[k+i]*(1-x)+grid[k+j]*x)*(1-y)+(grid[l+i]*(1-x)+grid[l+j]*x)*y;
+ }
+ function size(){
+  const w=Math.max(1,stars.clientWidth),h=Math.max(1,stars.clientHeight);
+  fog.width=Math.max(112,Math.min(300,Math.round(w/4)));
+  fog.height=62;
+  pixels=f.createImageData(fog.width,fog.height);
+  const scale=Math.min(1.5,window.devicePixelRatio||1);
+  stars.width=Math.round(w*scale);stars.height=Math.round(h*scale);
+  points=Array.from({length:Math.min(108,Math.round(w/9)+22)},()=>({
+   x:Math.random(),p:Math.random(),v:.035+Math.random()*.082,reach:.38+Math.random()*.62,
+   r:(.32+Math.random()*1.15)*scale,phase:Math.random()*6.28
+  }));
+ }
+ function paint(t){
+  const W=fog.width,H=fog.height,out=pixels.data;
+  for(let y=0,i=0;y<H;y++){
+   const z=1-y/H;
+   for(let x=0;x<W;x++,i+=4){
+    const u=x/19,v=z*3+t*.43;
+    const sweep=noise(u*.56-t*.18,v*.59);
+    const warp=u-1.65*sweep-z*.76;
+    const curl=noise(warp*1.55,v*1.3)+.43*noise(warp*3.1,v*2.2)+.16*noise(warp*6.2,v*4.1);
+    const density=Math.max(0,1-z*1.66+curl*.55+sweep*.65-.9);
+    const glow=Math.min(255,Math.pow(density,1.72)*175);
+    out[i]=out[i+1]=out[i+2]=glow;
+    out[i+3]=Math.min(255,Math.max(0,(1-z)*155+density*98));
+   }
+  }
+  f.putImageData(pixels,0,0);
+  const width=stars.width,height=stars.height;
+  s.clearRect(0,0,width,height);s.fillStyle='#fff';
+  for(const dot of points){
+   const life=(dot.p+t*dot.v)%1;
+   const x=(dot.x+life*.19+.028*Math.sin(life*8+dot.phase))%1*width;
+   const y=(1-life*dot.reach)*height;
+   const alpha=Math.sin(Math.PI*life)*(.55+.28*Math.sin(t*2.2+dot.phase));
+   s.globalAlpha=alpha*.15;s.beginPath();s.arc(x,y,dot.r*2.6,0,6.284);s.fill();
+   s.globalAlpha=alpha;s.beginPath();s.ellipse(x,y,dot.r*.74,dot.r*1.38,.52,0,6.284);s.fill();
+  }
+ }
+ function tick(now){
+  if(now-last>=40){paint((now-began)/1000);last=now}
+  frame=requestAnimationFrame(tick);
+ }
+ function playback(){
+  cancelAnimationFrame(frame);
+  if(page.hidden||document.hidden)return;
+  size();
+  if(reduce?.matches||document.body.classList.contains('quietMotion'))paint(1);
+  else tick(performance.now());
+ }
+ document.addEventListener('visibilitychange',playback);
+ window.addEventListener('resize',playback);
+ reduce?.addEventListener?.('change',playback);
+ stopAbout=()=>{
+  cancelAnimationFrame(frame);
+  document.removeEventListener('visibilitychange',playback);
+  window.removeEventListener('resize',playback);
+  reduce?.removeEventListener?.('change',playback);
+  stopAbout=()=>{};
+ };
+ playback();
+}
+
+get('openAbout').onclick=()=>{enterTool(get('aboutPage'));startAbout()};
+get('aboutBack').onclick=()=>exitTool(get('aboutPage'));
 function useAppearance(theme){
  document.documentElement.dataset.theme=theme;
  const label=theme==='dark'?'Switch to light theme':'Switch to dark theme';
@@ -957,6 +1278,10 @@ function action(text,handler,style){
 }
 function staff(){return profile.role!=='student'}
 function batch(){return staff()?Number(get('year').value):profile.batch}
+function pageBusy(area,busy){
+ if(busy)area.setAttribute('aria-busy','true');
+ else area.removeAttribute('aria-busy');
+}
 function message(text){get('saveInfo').textContent=text}
 function check(result){
  if(result.error)throw result.error;
@@ -1049,12 +1374,14 @@ async function run(task,success=''){
  }
 }
 const dock=get('econDock');
-let currentPage='feed',boardFilter='',studyFilter='',classMode=true;
+let currentPage='learn',boardFilter='',studyFilter='',classMode=true;
 function setSections(){
  const allowed=!!profile&&(staff()||profile.approval==='approved');
  dock.hidden=!allowed;
  document.body.classList.toggle('portalActive',allowed);
- get('studentBar').hidden=!allowed;get('bell').hidden=get('profileBell').hidden=!allowed;
+ get('batchSlot').hidden=get('studentBar').hidden=!allowed;
+ if(allowed)get('activeBatch').hidden=staff()&&!get('year').hidden;get('bell').hidden=get('profileBell').hidden=!allowed;
+ get('reports').hidden=!allowed||currentPage!=='reports';
  get('profileArea').hidden=!profile||(allowed&&currentPage!=='profile');
  get('classArea').hidden=!allowed||currentPage!=='class';
  get('learnArea').hidden=!allowed||currentPage!=='learn';
@@ -1063,7 +1390,7 @@ function setSections(){
  get('views').hidden=!allowed||!staff();
  get('studyTabs').hidden=currentPage!=='learn';
  get('accountTitle').textContent=profile?.full_name||'';
- get('accountBadge').textContent=profile?initials(profile.full_name):'';
+ paintProfile();
  get('profileRole').textContent=profile?profile.role+' · '+profile.batch+' A/L':'';
  get('profileSettings').textContent='Settings';
  get('classTeam').hidden=!profile||!staff();
@@ -1087,13 +1414,24 @@ function setPage(page,mode,scroll=true){
  if(mode!==undefined)classMode=mode;
  directory=page==='class'&&staff()?classMode:false;
  get('filter').value=page==='learn'?'Lesson':boardFilter;
- setSections();
- render();
- if(scroll)document.documentElement.scrollTop=0;
+ // Account tabs must not depend on the feed editor or on animation support.
+ if(page==='profile'||page==='reports'){
+  setSections();
+  get('year').hidden=!staff();
+  get('activeBatch').hidden=staff();
+  get('viewContext').textContent=page==='profile'?'Your account':staff()?'Class reports':'My progress';
+  get('quick').hidden=get('compose').hidden=get('findShared').hidden=true;
+  photoObserver?.disconnect();
+  get('feed').replaceChildren();
+ }else{
+  setSections();
+  render();
+ }
+ if(scroll)document.documentElement.scrollTop=document.body.scrollTop=0;
  if(page==='reports')return openReportPage();
 }
 for(const item of dock.querySelectorAll('button'))item.onclick=()=>setPage(item.dataset.page);
-get('classSettingsLink').onclick=()=>get('settingsButton').click();
+get('classSettingsLink').onclick=()=>openSettings(true);
 get('profileBell').onclick=()=>get('bell').click();
 for(const b of get('studyTabs').querySelectorAll('button[data-type]'))b.onclick=()=>{
  studyFilter=b.dataset.type;get('filter').value=studyFilter;render();
@@ -1124,9 +1462,10 @@ function updateSections(){
  if(currentPage==='feed')get('sectionTitle').textContent='Latest posts';
 }
 function resetNavigation(){
- currentPage='feed';boardFilter=studyFilter='';classMode=true;
- dock.hidden=true;document.body.classList.remove('portalActive');
- get('accountTitle').textContent=get('accountBadge').textContent=get('profileRole').textContent='';
+ currentPage='learn';boardFilter=studyFilter='';classMode=true;
+ dock.hidden=get('batchSlot').hidden=true;document.body.classList.remove('portalActive');
+ get('accountMobile').hidden=true;
+ get('accountMobile').textContent=get('accountTitle').textContent=get('accountBadge').textContent=get('profileRole').textContent='';
 }
 
 
@@ -1148,11 +1487,12 @@ async function dashboard(user){
  get('account').reset();
  get('year').value=user.batch;
  setSections();
- get('filter').value='';
+ get('filter').value='Lesson';
  get('greeting').textContent='Hello, '+user.full_name.split(' ')[0]+'!';
  get('roleName').textContent=user.role+' dashboard';
  get('accountId').textContent=user.full_name+' · '+user.id;
  get('views').hidden=get('year').hidden=!staff();
+ get('activeBatch').hidden=staff();
  get('meter').hidden=staff()||waiting;
  get('peopleView').textContent=user.role==='admin'?'Manage accounts':'Students';
  get('feed').replaceChildren();
@@ -1171,9 +1511,16 @@ async function dashboard(user){
     :'Your request for '+user.batch+' A/L is with your teacher. Check your status here after approval to open the class board.';
   return;
  }
- return run(async()=>{await restoreSettings(true);if(profile?.id===user.id){if(linkPattern.test(location.hash))await followPost(location.hash);else await refresh()}});
+ startupStage('Loading your class settings…');
+ return run(async()=>{
+  if(linkPattern.test(location.hash)){
+   await restoreSettings(true);
+   if(profile?.id===user.id)await followPost(location.hash);
+  }else await refresh(restoreSettings(true));
+ });
 }
-async function refresh(){
+async function refresh(settingsReady){
+ startupStage('Loading posts and notifications…');
  const token=generation;
  const requests=[
   client.from('lms_posts').select('*').eq('batch',batch()).order('created_at',{ascending:false}),
@@ -1182,16 +1529,19 @@ async function refresh(){
  if(staff())requests.push(client.from('lms_profiles').select('id,full_name,batch,role,approval').order('full_name'));
  if(staff())requests.push(client.from('lms_declines').select('id,student,reviewed_at').order('reviewed_at',{ascending:false,nullsFirst:false}));
  const year=batch();
- const [results]=await Promise.all([Promise.all(requests),loadSocial()]);
+ const [results]=await Promise.all([Promise.all(requests),loadSocial(),settingsReady]);
  if(token!==generation||year!==batch())return;
  const [board,records,users,history]=results.map(check);
+ for(const id of recentPhotos.keys())if(!boardMeta[id]?.photo)recentPhotos.delete(id);
  declines=history||[];
- posts=board;
+ const shared=Object.values(boardMeta).map(m=>m.sharedPost).filter(Boolean);
+ posts=shared.length?[...board,...shared].sort((a,b)=>Date.parse(b.created_at)-Date.parse(a.created_at)):board;
  activity=records;
  people=users||[];
  render();
 }
 function render(){
+ photoObserver?.disconnect();
  const year=batch();
  get('year').dataset.previous=String(year);
  const students=people.filter(p=>p.batch===year&&p.role==='student');
@@ -1203,7 +1553,12 @@ function render(){
  get('requests').setAttribute('aria-pressed',requests);
  get('year').hidden=!staff()||requests||history;
  const lessons=posts.filter(p=>p.kind==='Lesson');
- const done=lessons.filter(p=>activity.some(a=>a.post_id===p.id)).length;
+ const recordsByPost=new Map();
+ for(const item of activity){
+  if(!recordsByPost.has(item.post_id))recordsByPost.set(item.post_id,[]);
+  recordsByPost.get(item.post_id).push(item);
+ }
+ const done=lessons.filter(p=>recordsByPost.has(p.id)).length;
  const percent=lessons.length?Math.round(done/lessons.length*100):0;
  get('className').textContent=year+' A/L · '+(settingsYear===year&&savedSettings.details?.subject||'Economics');
  get('progress').textContent=staff()?students.filter(s=>s.approval==='approved').length+' approved · '+posts.length+' posts in this batch':
@@ -1240,7 +1595,7 @@ function render(){
  }else{
   const visible=posts.slice().sort((a,b)=>Number(!!boardMeta[b.id]?.pinned)-Number(!!boardMeta[a.id]?.pinned)).filter(p=>!get('filter').value||p.kind===get('filter').value);
   if(currentPage==='learn')for(let i=visible.length-1;i>=0;i--)if(visible[i].kind!=='Lesson')visible.splice(i,1);
-  visible.forEach(renderPost);
+  for(const post of visible)renderPost(post,recordsByPost.get(post.id)||[]);
   if(!visible.length&&currentPage==='learn')empty('No lessons here yet',staff()?'Publish a lesson or open Quizzes to add questions.':'Your lessons will appear here.');
   else if(!visible.length)empty('No posts here yet',staff()?'Publish a post for this batch to get started.':'Your teacher’s posts for this batch will appear here.');
  }
@@ -1302,12 +1657,12 @@ function renderPerson(person){
  card.prepend(identity);
  get('feed').append(card);
 }
-function renderPost(post){
+function renderPost(post,records=activity.filter(a=>a.post_id===post.id)){
  const card=node('article',undefined,'post');
  const header=node('div',undefined,'posthead');
  header.append(node('strong',post.kind==='Question'?'Written quiz':post.kind),node('span',new Date(post.created_at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})));
  card.append(header,node('h3',post.title),node('p',post.body,'copy'));
- const records=activity.filter(a=>a.post_id===post.id);
+
  if(post.video_id)addVideo(card,post,records.length>0);
  for(const file of pdfsFor(post))addPdf(card,file);
  if(staff()){
@@ -1325,7 +1680,7 @@ function renderPost(post){
    if(post.kind==='Lesson')card.append(action('Edit lesson',()=>editLesson(post)));
    card.append(action('Delete post',()=>{
     if(publication?.form===get('compose')&&editing?.id===post.id){message('This lesson is being saved.');return}
-    if(!confirm('Delete this post and its responses permanently?'))return;
+    if(!confirm(boardMeta[post.id]?.allBatches?'Delete this post and its comments from all batches?':'Delete this post and its responses permanently?'))return;
     run(async()=>{
      const table=client.from('lms_posts');
      const revision=post.revision||check(await table.select('revision').eq('id',post.id).single()).revision;
@@ -1424,7 +1779,7 @@ get('kind').onchange=()=>{
  if(get('kind').value!=='Quiz'){get('kind').dataset.previous=get('kind').value;formMode();return}
  get('kind').value=get('kind').dataset.previous||'Lesson';
  formMode();
- if(staff()&&!editing&&!examBusy){examDialog.showModal();createExam()}
+ if(staff()&&!editing&&!examBusy){enterTool(examDialog);createExam()}
 };
 async function cleanup(path){
  if(!path)return true;
@@ -1754,7 +2109,7 @@ function addVideo(card,post,finished){
   }catch{note.textContent='Use the YouTube link below to watch.';play.disabled=false}
  },'playVideo');
  play.setAttribute('aria-label','Play '+post.title);
- const poster=node('img');
+ const poster=node('img');poster.decoding='async';
  poster.alt='';
  poster.loading='lazy';
  poster.src='https://i.ytimg.com/vi/'+id+'/hqdefault.jpg';
@@ -1805,8 +2160,8 @@ get('year').onchange=()=>{
  get('compose').hidden=true;
  get('className').textContent=batch()+' A/L';
  get('progress').textContent='';
- if(currentPage==='reports')clearReports();
- run(async()=>{await restoreSettings(false);if(profile)await refresh();if(profile&&currentPage==='reports')await openReportPage()});
+ if(currentPage==='reports')openReportPage();
+ run(()=>refresh(restoreSettings(false)));
 };
 get('requestAgain').onclick=async()=>{
  if(profile?.role!=='student'||profile.approval!=='declined'||get('requestAgain').disabled)return;
@@ -1847,6 +2202,7 @@ get('peopleView').onclick=()=>setPage('class',true,false);
 get('classView').onclick=()=>setPage('feed');
 get('reload').onclick=()=>location.reload();
 function signedOut(){
+ if(currentTool===get('aboutPage'))exitTool(currentTool);
  resetNavigation();get('bell').hidden=true;
  resetSettings();
  get('settingsButton').hidden=true;
@@ -1932,21 +2288,45 @@ function firstVisit(){
   return fresh;
  }catch{return true}
 }
+function startupStage(text){
+ if(!get('startup').hidden)get('bootText').textContent=text;
+}
 async function start(){
- setMode(firstVisit());
+ const splash=get('startup'),retry=get('bootRetry');
  busy(true);
- if(!projectUrl.startsWith('https://')||!publishableKey.startsWith('sb_publishable_')){
-  get('message').textContent='Setup required. Check the Supabase project URL and publishable key in this file.';
-  return;
- }
+ retry.onclick=()=>location.reload();
+ const slow=setTimeout(()=>{
+  retry.hidden=false;
+  startupStage('Still connecting. Check your internet or try again.');
+ },12000);
  try{
+  if(!projectUrl.startsWith('https://')||!publishableKey.startsWith('sb_publishable_'))throw Error('setup');
+  startupStage('Connecting to Economics Team…');
   const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
   client=createClient(projectUrl,publishableKey,{global:{fetch:classFetch}});
   client.auth.onAuthStateChange(event=>{if(event==='SIGNED_OUT')signedOut()});
-  const {data}=await client.auth.getSession();
-  if(data.session)await loadProfile(data.session.user.id);
- }catch(error){get('message').textContent=error.message}
- finally{if(client)busy(false)}
+  startupStage('Checking your sign-in…');
+  const {data,error}=await client.auth.getSession();
+  if(error)throw error;
+  if(data.session){
+   startupStage('Checking your registration and approval…');
+   await loadProfile(data.session.user.id);
+   firstVisit();
+  }else{
+   setMode(firstVisit());
+  }
+  clearTimeout(slow);
+  retry.hidden=true;
+  startupStage(profile?get('reviewNotice').hidden?'Opening your dashboard…':'Opening your registration status…':registering?'Opening registration…':'Opening login…');
+  busy(false);
+  document.body.classList.remove('opening');
+  splash.hidden=true;
+ }catch(error){
+  clearTimeout(slow);
+  splash.classList.add('failed');
+  retry.hidden=false;
+  startupStage(error.message==='setup'?'The class portal needs administrator setup.':error.message==='Profile unavailable. Check your database setup and connection.'?'Unable to load your profile. Please try again.':'Could not connect to the class portal. Check your connection and try again.');
+ }
 }
 const examDialog=get('examDialog');
 const examBody=get('examBody');
@@ -1970,10 +2350,9 @@ function closeExams(force=false){
  if(!force&&editingExam&&!confirm('Discard this unpublished quiz?'))return;
  if(!force&&activeAttempt&&!confirm('Leave this quiz? Saved answers stay available. Any active timer keeps running.'))return;
  stopExamScreen();
- if(examDialog.open)examDialog.close();
+ if(!examDialog.hidden)exitTool(examDialog);
 }
 get('exitExams').onclick=()=>closeExams();
-examDialog.oncancel=e=>{e.preventDefault();closeExams()};
 async function examCall(operation,data={}){
  const response=await client.rpc('lms_exam',{operation,payload:{...data,batch:batch()}});
  if(response.error?.code==='PGRST202')throw Error('Run quizzes.sql in the Supabase SQL Editor first.');
@@ -1985,12 +2364,14 @@ async function examTask(task){
  examBusy=true;
  examBody.inert=true;
  get('exitExams').disabled=true;
- examMessage('Loading…');
+ examMessage('');
+ pageBusy(examBody,true);
  try{
   await task();
  }catch(error){
   if(token===generation)examMessage(error.message+' Please try again.');
  }finally{
+  pageBusy(examBody,false);
   examBusy=false;
   examBody.inert=false;
   get('exitExams').disabled=false;
@@ -2002,7 +2383,7 @@ function showScreen(title){
  examDialog.scrollTop=0;
 }
 get('exams').onclick=()=>{
- examDialog.showModal();
+ enterTool(examDialog);
  showScreen('Quizzes');
  examTask(listExams);
 };
@@ -2174,8 +2555,18 @@ function reviewQuestions(questions,answers){
  for(const [index,q] of questions.entries()){
   const card=node('article',undefined,'paper');
   card.append(node('h3',(index+1)+'. '+q.prompt));
-  if(answers)card.append(node('p','Your answer · '+(q.options[answers[index]]??'Unanswered')));
-  card.append(node('strong','Correct answer · '+q.options[q.correct]));
+  const choice=answers?.[index];
+  const answered=Number.isInteger(choice)&&choice>=0&&choice<q.options.length;
+  const right=answered&&choice===q.correct;
+  function feedback(kind,label,value){
+   const row=node('div',undefined,'quizFeedback '+kind);
+   row.append(node('strong',label));
+   if(value)row.append(node('span',value));
+   card.append(row);
+  }
+  if(answers&&!answered)feedback('skipped','— Unanswered');
+  if(answers&&answered&&!right)feedback('incorrect','✕ Incorrect · Your answer',q.options[choice]);
+  feedback('correct',answers&&right?'✓ Correct · Your answer':'✓ Correct answer',q.options[q.correct]);
   if(q.explanation?.trim())card.append(node('p',q.explanation,'explanation'));
   examBody.append(card);
  }
@@ -2333,13 +2724,87 @@ let savedSettings={};
 let settingsYear=null;
 let settingsBusy=false;
 let dirtyForms=new Set();
+let avatarDraft='';
+function validPortrait(src){
+ return typeof src==='string'&&src.length<=36000&&/^data:image\/jpeg;base64,[a-zA-Z0-9+/]+=*$/.test(src);
+}
+function paintAvatar(slot,name,src){
+ const fallback=initials(name);
+ if(!validPortrait(src)){slot.textContent=fallback;return slot}
+ if(slot.firstElementChild?.getAttribute('src')===src)return slot;
+ const img=document.createElement('img');
+ img.alt='';img.decoding='async';
+ img.onerror=()=>{if(img.parentNode===slot)slot.textContent=fallback};
+ slot.replaceChildren(img);img.src=src;
+ return slot;
+}
+function paintProfile(){
+ const prefs=savedSettings.preferences||{};
+ paintAvatar(get('accountBadge'),profile?.full_name||'',prefs.avatar);
+ const phone=get('accountMobile');
+ phone.textContent=profile&&typeof prefs.mobile==='string'?prefs.mobile:'';
+ phone.hidden=!phone.textContent;
+}
+function previewPortrait(src){
+ avatarDraft=validPortrait(src)?src:'';
+ paintAvatar(get('avatarPreview'),profile.full_name,avatarDraft);
+ get('removeAvatar').hidden=!avatarDraft;
+ get('chooseAvatar').textContent=avatarDraft?'Change photo':'Choose photo';
+}
+function markPortrait(src){
+ previewPortrait(src);dirtyForms.add(prefsForm);
+ get('settingStatus').textContent='Save preferences to update your picture.';
+}
+get('chooseAvatar').onclick=()=>get('avatarFile').click();
+get('removeAvatar').onclick=()=>markPortrait('');
+get('avatarFile').onchange=async e=>{
+ const file=e.target.files[0];e.target.value='';
+ if(!file||settingsBusy)return;
+ if(!['image/jpeg','image/png','image/webp'].includes(file.type)){
+  get('settingStatus').textContent='Choose a JPG, PNG or WebP photo.';return;
+ }
+ const token=generation;
+ let timer,img,url,expired=false;
+ settingsLock(true);
+ try{
+  async function decodePortrait(){
+   if(typeof createImageBitmap==='function'){
+    const bitmap=await createImageBitmap(file).catch(()=>null);
+    if(expired){bitmap?.close();return}
+    if(bitmap)return bitmap;
+   }
+   url=URL.createObjectURL(file);
+   const image=new Image();image.src=url;
+   await image.decode();
+   return image;
+  }
+  img=await Promise.race([decodePortrait(),new Promise((_,reject)=>{timer=setTimeout(reject,12000)})]);
+  if(token!==generation)return;
+  const w=img.naturalWidth||img.width,h=img.naturalHeight||img.height,side=Math.min(w,h);
+  if(!side)throw Error();
+  const canvas=document.createElement('canvas');
+  canvas.width=canvas.height=160;
+  const ctx=canvas.getContext('2d');
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,160,160);
+  ctx.drawImage(img,(w-side)/2,(h-side)/2,side,side,0,0,160,160);
+  const src=canvas.toDataURL('image/jpeg',.84);
+  if(!validPortrait(src))throw Error();
+  markPortrait(src);
+ }catch{
+  if(token===generation)get('settingStatus').textContent='Could not read this picture. Choose another JPG, PNG or WebP.';
+ }finally{
+  expired=true;clearTimeout(timer);img?.close?.();if(url)URL.revokeObjectURL(url);
+  if(token===generation)settingsLock(false);
+ }
+};
 function resetSettings(){
+ avatarDraft='';get('avatarPreview').replaceChildren();settingsLock(false);
  get('teacherPanel').replaceChildren();get('teacherPanel').hidden=true;
  clearReports();
  releasePublication();
  resetSocial();
  resetPayments();
- if(settingsPage.open)settingsPage.close();
+ if(!settingsPage.hidden)exitTool(settingsPage);
  savedSettings={};
  settingsYear=null;
  dirtyForms.clear();
@@ -2377,13 +2842,17 @@ function classDetails(container,details){
 function applySettings(resetFilter){
  const prefs=savedSettings.preferences||{};
  const details=savedSettings.details;
+ paintProfile();
  document.body.classList.toggle('largeText',!!prefs.large);
  document.body.classList.toggle('quietMotion',!!prefs.quiet);
  get('greeting').textContent='Hello, '+(prefs.display||profile.full_name.split(' ')[0])+'!';
  const visible=!!details&&settingsYear===batch();
  get('classCard').hidden=!visible;
  classDetails(get('classInfo'),visible?details:null);
- if(resetFilter)get('filter').value=prefs.filter||'';
+ if(resetFilter){
+  boardFilter=prefs.filter||'';
+  get('filter').value=currentPage==='learn'?'Lesson':boardFilter;
+ }
 }
 async function settingsRequest(operation,year,values,version){
  const response=await client.rpc('lms_settings',{operation,payload:{batch:year,values,version}});
@@ -2465,12 +2934,14 @@ function fillSettings(){
  const teacher=staff();
  const prefs=savedSettings.preferences||{};
  const details=savedSettings.details;
- get('settingsHeading').textContent=teacher?'Class settings':'Student settings';
+ get('settingsHeading').textContent=settingsPage.classList.contains('classOnly')?get('classDetailsLabel').textContent:teacher?'Class settings':'Student settings';
  get('identity').textContent=profile.full_name+' · '+profile.batch+' A/L · '+profile.role;
  get('classTab').textContent=teacher?'Manage class':'My class';
  get('classSettings').hidden=!teacher;
  get('studentInfo').hidden=teacher;
  get('personalTab').textContent='My preferences';
+ previewPortrait(prefs.avatar);
+ get('myMobile').value=prefs.mobile||'';
  get('displayName').value=prefs.display||'';
  get('preferredFilter').value=prefs.filter||'';
  get('largeText').checked=!!prefs.large;
@@ -2489,18 +2960,24 @@ function fillSettings(){
   if(!details)get('studentInfo').append(node('p',profile.approval==='approved'?'Your teacher has not added class details yet.':'Class details will appear after approval.'));
  }
  dirtyForms.clear();
- settingsTab(teacher?'class':'personal');
+ settingsTab(teacher||settingsPage.classList.contains('classOnly')?'class':'personal');
 }
 function settingsLock(value){
  settingsBusy=value;
+ pageBusy(get('settingsContent'),value);
  get('settingsContent').inert=value;
  get('closeSettings').disabled=value;
 }
-async function openSettings(){
+async function openSettings(classOnly=false){
  if(settingsBusy||!profile)return;
  const token=generation,year=batch();
- if(!settingsPage.open)settingsPage.showModal();
- get('settingStatus').textContent='Loading settings…';
+ if(settingsPage.hidden){
+  settingsPage.classList.toggle('classOnly',classOnly);
+  settingsPage.querySelector('.settingTabs').hidden=classOnly;
+  get('settingsHeading').textContent=classOnly?get('classDetailsLabel').textContent:'Settings';
+  enterTool(settingsPage);
+ }
+ get('settingStatus').textContent='';
  get('settingsContent').hidden=true;
  get('retrySettings').hidden=true;
  settingsLock(true);
@@ -2519,11 +2996,10 @@ async function openSettings(){
 }
 function leaveSettings(){
  if(settingsBusy||dirtyForms.size&&!confirm('Discard your unsaved settings?'))return;
- settingsPage.close();
+ exitTool(settingsPage);
 }
-settingsPage.oncancel=e=>{e.preventDefault();leaveSettings()};
 get('closeSettings').onclick=leaveSettings;
-get('settingsButton').onclick=openSettings;
+get('settingsButton').onclick=()=>openSettings(false);
 get('retrySettings').onclick=()=>{if(!dirtyForms.size||confirm('Reload and discard unsaved settings?'))openSettings()};
 get('classTab').onclick=()=>settingsTab('class');
 get('personalTab').onclick=()=>settingsTab('personal');
@@ -2536,6 +3012,13 @@ for(const form of [prefsForm,classForm]){
   const token=generation;
   const values={};
   if(personal){
+   const mobile=get('myMobile').value.trim();
+   if(mobile&&!/^\+?[0-9]{7,15}$/.test(mobile.replace(/[ ()-]/g,''))){
+    get('settingStatus').textContent='Enter a mobile number with 7 to 15 digits, or leave it empty.';
+    get('myMobile').focus();return;
+   }
+   if(mobile)values.mobile=mobile;
+   if(avatarDraft)values.avatar=avatarDraft;
    values.display=get('displayName').value.trim();
    values.filter=get('preferredFilter').value;
    values.large=get('largeText').checked;
@@ -2588,6 +3071,14 @@ for(const form of [prefsForm,classForm]){
 
 let boardMeta={},socialYear=null,alertStamp=null,alertTimer,previewUrl,alertSeq=0;
 const commentDrafts=new Map();
+const recentPhotos=new Map(),photoLoaders=new WeakMap();
+const photoObserver=window.IntersectionObserver?new IntersectionObserver(entries=>{
+ for(const {target,isIntersecting} of entries){
+  if(!isIntersecting)continue;
+  photoObserver.unobserve(target);
+  if(target.isConnected)photoLoaders.get(target)?.();
+ }
+},{rootMargin:'250px'}):null;
 const initials=name=>name.trim().split(/\s+/).slice(0,2).map(s=>Array.from(s)[0]).join('').toUpperCase();
 const shortWhen=when=>new Date(when).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
 function clearPicture(){
@@ -2600,18 +3091,29 @@ function clearPicture(){
 function clearQuick(){
  clearPicture();get('quick').reset();get('photoProgress').hidden=true;get('quickStatus').textContent='';
 }
+const commentsPanel=get('commentsPanel'),commentContent=get('commentContent');
+get('closeComments').onclick=()=>commentsPanel.close();
+commentsPanel.onclick=e=>{
+ if(e.target!==commentsPanel)return;
+ const r=commentsPanel.getBoundingClientRect();
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)commentsPanel.close();
+};
+commentsPanel.onclose=()=>{if(!commentsPanel.open){pageBusy(commentContent,false);commentContent.replaceChildren()}};
 function resetSocial(){
+ recentPhotos.clear();photoObserver?.disconnect();
+ if(commentsPanel.open)commentsPanel.close();
  photoMetrics=null;
  clearInterval(alertTimer);alertSeq++;boardMeta={};socialYear=null;alertStamp=null;commentDrafts.clear();
  clearQuick();get('quick').hidden=true;get('quickName').textContent=get('quickAvatar').textContent='';
  get('findPost').reset();get('findShared').open=false;
- get('alerts').replaceChildren();if(get('inbox').open)get('inbox').close();
+ get('alerts').replaceChildren();if(!get('inbox').hidden)exitTool(get('inbox'));
  get('badge').hidden=true;get('badge').textContent='';
 }
 async function social(operation,fields={}){
  const token=generation,year=batch();
  const res=await client.rpc('lms_social',{operation,payload:{batch:year,...fields}});
  if(token!==generation||!profile||year!==batch())throw Error('Class changed.');
+ if(operation==='publish_all'&&res.error?.message?.includes('Unknown action'))throw Error('Run all-batches.sql in Supabase to enable posts for all batches.');
  if(res.error?.code==='PGRST202')throw Error('Run social.sql in Supabase and refresh the page.');
  const data=check(res);if(data==null)throw Error('Unavailable. Refresh and try again.');
  return data;
@@ -2625,7 +3127,7 @@ async function loadSocial(){
  boardMeta={};socialYear=null;get('badge').hidden=true;
  try{
   const info=await social('read');boardMeta=info.posts;socialYear=year;showBadge(info);
-  alertTimer=setInterval(()=>{if(!document.hidden&&!get('inbox').open)updateInbox(false)},60000);
+  alertTimer=setInterval(()=>{if(!document.hidden&&get('inbox').hidden)updateInbox(false)},60000);
  }catch(e){if(token===generation&&profile&&year===batch())get('quickStatus').textContent=e.message}
 }
 get('pickPhoto').onclick=()=>get('socialFile').click();
@@ -2634,6 +3136,7 @@ get('socialFile').onchange=selectPhoto;
 get('photoQuality').onchange=()=>{if(get('socialFile').files.length)selectPhoto()};
 get('quick').onsubmit=e=>{
  e.preventDefault();
+ const allBatches=get('postAudience').value==='all';
  const body=get('caption').value.trim(),file=get('socialFile').files[0],year=batch(),token=generation;
  if(!body){get('quickStatus').textContent='Write a caption first.';return}
  return publishInBackground('quick',async()=>{
@@ -2651,23 +3154,23 @@ get('quick').onsubmit=e=>{
    publishingStage(photo?'Uploading photo and saving post':'Saving post');
    const metrics=photo?{token,click,prepared:job.elapsed,ready:performance.now(),kb:Math.ceil(photo.length/1000)}:null;
    photoMetrics=metrics;
-   const id=await social('publish',{body,photo,pin});
+   const id=await social(allBatches?'publish_all':'publish',{body,photo,pin});
    clearQuick();
    if(metrics)status.textContent=photoReport(metrics);
    const row={id,author:profile.id,batch:year,kind:'Announcement',title:'Class update',body,created_at:new Date().toISOString()};
-   applyPublished(row,{name:profile.full_name,photo:!!photo,localPhoto:photo,pinned:pin,likes:0,liked:false,count:0});
+   applyPublished(row,{allBatches,name:profile.full_name,photo:!!photo,localPhoto:photo,pinned:pin,likes:0,liked:false,count:0});
   }catch(err){if(token===generation)status.textContent=err.message.replaceAll('receipt','photo');throw err}
   finally{if(token===generation){photoMetrics=null;progress.hidden=true}}
- },'Posted to '+year+' A/L.');
+ },allBatches?'Posted to all batches.':'Posted to '+year+' A/L.');
 };
 function displayComposer(){
  get('quick').hidden=!!directory||!staff();get('findShared').hidden=!!directory;
  if(staff()){
-  get('quickName').textContent=profile.full_name;get('quickAvatar').textContent=initials(profile.full_name);
+  get('quickName').textContent=profile.full_name;paintAvatar(get('quickAvatar'),profile.full_name,savedSettings.preferences?.avatar);
   get('quickBatch').textContent=batch()+' A/L';
  }
 }
-const linkPattern=/(?:^|#)class-(\d{4})-([\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12})$/i;
+const linkPattern=/(?:^|#)class-(all|\d{4})-([\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12})$/i;
 function jumpPost(id){
  get('filter').value='';boardFilter='';setPage('feed',undefined,false);
  const card=get('post-'+id);
@@ -2678,7 +3181,7 @@ async function followPost(value){
  if(publication){message('Open the shared post after publishing finishes.');return}
  const match=value.trim().match(linkPattern);
  if(!match){message('Paste a valid class post link or code.');return}
- const year=Number(match[1]);
+ const year=match[1].toLowerCase()==='all'?batch():Number(match[1]);
  if(year!==batch()){
   if(!staff()||!Array.from(get('year').options).some(o=>Number(o.value)===year)){message('This post belongs to another class.');return}
   if(hasDraft()&&!confirm('Discard your draft and open the other batch?'))return;
@@ -2689,7 +3192,7 @@ async function followPost(value){
 get('findPost').onsubmit=e=>{e.preventDefault();return followPost(get('shareCode').value).catch(e=>message(e.message))};
 window.addEventListener('hashchange',()=>{if(profile&&get('reviewNotice').hidden&&linkPattern.test(location.hash))followPost(location.hash).catch(e=>message(e.message))});
 async function shareBoardPost(post,status){
- const code='class-'+post.batch+'-'+post.id;
+ const code='class-'+(boardMeta[post.id]?.allBatches?'all':post.batch)+'-'+post.id;
  const local=location.protocol==='file:';
  const text=local?code:location.origin+location.pathname+'#'+code;
  try{
@@ -2708,62 +3211,113 @@ function addSocial(card,post,header){
  if(!meta)return;
  if(meta.pinned){card.classList.add('pinned');header.firstChild.textContent='Pinned · Announcement'}
  const author=node('div',undefined,'identity');
- author.append(node('span',initials(meta.name),'avatar'),node('b',meta.name),node('small',post.batch+' A/L'));card.prepend(author);
+ author.append(node('span',initials(meta.name),'avatar'),node('b',meta.name),node('small',meta.allBatches?'All batches':post.batch+' A/L'));card.prepend(author);
  if(meta.photo){
-  const image=node('img',undefined,'boardPhoto');image.alt='Class photo · '+post.body.slice(0,100);header.after(image);
-  const load=async()=>{try{const raw=meta.localPhoto||await social('photo',{post:post.id});image.src='data:image/jpeg;base64,'+raw.replace(/\s/g,'')}catch{image.alt='Photo unavailable. Refresh to retry.'}};
-  if(window.IntersectionObserver){
-   const observer=new IntersectionObserver(entries=>{if(entries[0].isIntersecting){observer.disconnect();load()}},{rootMargin:'250px'});
-   observer.observe(image);
+  const image=node('img',undefined,'boardPhoto');image.decoding='async';image.alt='Class photo · '+post.body.slice(0,100);header.after(image);
+  const load=async()=>{
+   try{
+    let src=recentPhotos.get(post.id);
+    if(!src){
+     const raw=meta.localPhoto||await social('photo',{post:post.id});
+     if(boardMeta[post.id]!==meta)return;
+     src='data:image/jpeg;base64,'+raw.replace(/\s/g,'');
+     recentPhotos.set(post.id,src);
+     if(recentPhotos.size>10)recentPhotos.delete(recentPhotos.keys().next().value);
+     delete meta.localPhoto;
+    }
+    image.src=src;
+   }catch{image.alt='Photo unavailable. Refresh to retry.'}
+  };
+  if(photoObserver&&!meta.localPhoto){
+   photoLoaders.set(image,load);
+   photoObserver.observe(image);
   }else load();
  }
- const row=node('div',undefined,'socialActions'),status=node('small',undefined,'socialStatus'),thread=node('section',undefined,'thread');
- status.setAttribute('role','status');thread.hidden=true;
+ const row=node('div',undefined,'socialActions'),status=node('small',undefined,'socialStatus');
+ status.setAttribute('role','status');
  const heart=socialIcon('Like','M12 21 3.7 12.7C-2 6.8 6 0 12 6.5 18 0 26 6.8 20.3 12.7Z',()=>change('like',{liked:!meta.liked}));
  const discuss=socialIcon('Comments','M21 11.5a9 9 0 0 1-13 8L3 21l1.5-5A9 9 0 1 1 21 11.5Z',()=>{
-  if(!thread.hidden){thread.hidden=true;counts();return}
+  if(busy)return;
+  get('commentsTitle').textContent='Comments';
+  commentContent.replaceChildren();
+  commentsPanel.showModal();
   return change('thread');
  });
  const send=socialIcon('Share','M22 2 2 10l8 3 3 9 9-20ZM10 13 22 2',()=>shareBoardPost(post,status));
  send.lastChild.textContent='Share';
  function counts(){
   heart.setAttribute('aria-pressed',String(meta.liked));heart.lastChild.textContent=meta.likes;
-  discuss.setAttribute('aria-expanded',String(!thread.hidden));discuss.lastChild.textContent=meta.count;
+  discuss.setAttribute('aria-haspopup','dialog');discuss.setAttribute('aria-controls','commentsPanel');discuss.lastChild.textContent=meta.count;
  }
- counts();row.append(heart,discuss,send);card.append(row,status,thread);
+ counts();row.append(heart,discuss,send);card.append(row,status);
  if(staff()&&post.kind==='Announcement')card.append(action(meta.pinned?'Unpin':'Pin post',()=>change('pin',{pin:!meta.pinned})));
  let busy=false;
  async function change(op,fields={}){
-  if(busy)return;busy=true;status.textContent='';row.inert=thread.inert=true;
+  if(busy)return;
+  busy=true;status.textContent='';row.inert=true;
+  const token=generation,inside=['thread','comment','remove'].includes(op);
+  const progress=node('div');progress.setAttribute('role','status');
+  if(inside){
+   if(op==='thread')pageBusy(commentContent,true);
+   progress.textContent=op==='thread'?'':op==='comment'?'Posting…':'Deleting…';
+   commentContent.querySelector('[role=status]')?.remove();
+   commentContent.prepend(progress);
+   for(const el of commentContent.querySelectorAll('form,.commentList'))el.inert=true;
+  }
   try{
    const data=await social(op,{post:post.id,...fields});
+   if(token!==generation||boardMeta[post.id]!==meta)return;
    if(op==='pin'){meta.pinned=fields.pin;render();return}
    Object.assign(meta,{likes:data.likes,liked:data.liked,count:data.comments.length});
    if(op==='comment')commentDrafts.delete(post.id);
-   if(op!=='like'||!thread.hidden)showComments(data.comments);
+   if(inside&&commentsPanel.open&&progress.isConnected)showComments(data.comments,op,data.avatars||{});
    counts();
-  }catch(e){status.textContent=e.message}
-  finally{busy=false;row.inert=thread.inert=false}
- }
- function showComments(items){
-  thread.hidden=false;thread.replaceChildren();
-  thread.append(node('small',items.length?'Class discussion':'Start the discussion'));
-  for(const item of items){
-   const c=node('div');c.append(node('b',item.name),node('small',' · '+shortWhen(item.time)),node('p',item.body));
-   if(item.remove)c.append(action('Delete comment',()=>{if(confirm('Delete this comment?'))return change('remove',{id:item.id})}));
-   thread.append(c);
+  }catch(e){
+   if(inside&&commentsPanel.open&&progress.isConnected){
+    progress.textContent=e.message;
+    if(op==='thread')progress.append(action('Try again',()=>{progress.remove();return change('thread')}));
+   }else status.textContent=e.message;
+  }finally{
+   busy=false;row.inert=false;
+   if(op==='thread'&&(progress.isConnected||commentContent.querySelector('.commentList')))pageBusy(commentContent,false);
+   if(progress.isConnected){
+    for(const el of commentContent.querySelectorAll('form,.commentList'))el.inert=false;
+
+   }
   }
-  const form=node('form'),input=node('textarea'),submit=node('button','Post comment','primary');
-  input.placeholder='Add a comment…';input.rows=2;input.required=true;input.maxLength=600;
-  input.value=commentDrafts.get(post.id)||'';input.oninput=()=>commentDrafts.set(post.id,input.value);
-  const label=node('label',post.kind==='Question'?'Visible to your class. Submit private answers above.':'Visible to everyone in this batch');
-  label.append(input);form.append(label,submit);thread.append(form);
+ }
+ function showComments(items,op,avatars){
+  const previous=commentContent.querySelector('.commentList')?.scrollTop||0;
+  const list=node('div',undefined,'commentList'),footer=node('footer');
+  list.tabIndex=0;list.setAttribute('role','region');list.setAttribute('aria-label','Class comments');
+  get('commentsTitle').textContent='Comments · '+items.length;
+  if(!items.length)list.append(node('p','No comments yet. Start the discussion.','commentEmpty'));
+  for(const item of items){
+   const entry=node('div',undefined,'commentEntry'),body=node('div');
+   body.append(node('b',item.name),node('small',' · '+shortWhen(item.time)),node('p',item.body));
+   entry.append(paintAvatar(node('span',undefined,'avatar'),item.name,avatars[item.portrait]),body);
+   if(item.remove)entry.append(action('Delete',()=>{if(confirm('Delete this comment?'))return change('remove',{id:item.id})}));
+   list.append(entry);
+  }
+  const form=node('form'),input=node('textarea'),submit=node('button','↑');
+  submit.type='submit';submit.setAttribute('aria-label','Post comment');
+  input.placeholder='Add a comment…';input.setAttribute('aria-label','Add a comment');input.rows=1;input.required=true;input.maxLength=600;
+  input.value=commentDrafts.get(post.id)||'';
+  function resize(){
+   input.style.height='auto';input.style.height=Math.max(46,input.scrollHeight+2)+'px';
+   submit.disabled=!input.value.trim();
+  }
+  input.oninput=()=>{commentDrafts.set(post.id,input.value);resize()};
+  form.append(paintAvatar(node('span',undefined,'avatar'),profile.full_name,savedSettings.preferences?.avatar),input,submit);
+  footer.append(node('small',meta.allBatches?'Your name and comment are visible to all batches.':post.kind==='Question'?'Visible to your class. Submit private answers outside comments.':'Visible to everyone in '+post.batch+' A/L'),form);
+  commentContent.replaceChildren(list,footer);resize();
+  list.scrollTop=op==='thread'||op==='comment'?list.scrollHeight:previous;
   form.onsubmit=e=>{e.preventDefault();if(!input.value.trim()){input.focus();return}return change('comment',{body:input.value.trim()})};
  }
 }
 async function updateInbox(open=true,mark=false){
  const seq=++alertSeq;
- if(open){get('readAll').disabled=true;get('inboxState').textContent='Loading…'}
+ if(open){get('readAll').disabled=true;get('inboxState').textContent='';pageBusy(get('alerts'),true)}
  try{
   const info=await social(mark?'seen':'alerts',mark?{until:alertStamp}:{});
   if(seq!==alertSeq)return;
@@ -2774,7 +3328,7 @@ async function updateInbox(open=true,mark=false){
   if(!info.items.length)list.append(node('p','You’re all caught up. New class updates will appear here.'));
   for(const entry of info.items){
    const b=action('',async()=>{
-    get('inbox').close();
+    exitTool(get('inbox'));
     if(entry.kind==='Payment')return openPayments(entry.month);
     if(entry.kind==='Quiz')return get('exams').click();
     try{await refresh();jumpPost(entry.post)}catch(e){message(e.message)}
@@ -2782,12 +3336,13 @@ async function updateInbox(open=true,mark=false){
    b.append(node('small',(entry.new?'●  ':'')+(entry.kind==='Question'?'Written quiz':entry.kind)+' · '+shortWhen(entry.time)),node('span',entry.title));list.append(b);
   }
  }catch(e){if(open&&seq===alertSeq)get('inboxState').textContent=e.message}
+ finally{if(open&&seq===alertSeq)pageBusy(get('alerts'),false)}
 }
 get('bell').onclick=()=>{
  get('inboxTitle').textContent='Notifications · '+batch()+' A/L';
- get('alerts').replaceChildren();get('inbox').showModal();return updateInbox();
+ get('alerts').replaceChildren();enterTool(get('inbox'));return updateInbox();
 };
-get('dismissInbox').onclick=()=>get('inbox').close();
+get('dismissInbox').onclick=()=>exitTool(get('inbox'));
 get('readAll').onclick=()=>updateInbox(true,true);
 get('materialToggle').onclick=()=>{
  const b=get('materialToggle');
@@ -2796,15 +3351,16 @@ get('materialToggle').onclick=()=>{
 
 const reports=get('reports'), reportMonth=get('reportMonth');
 let reportSeq=0;
-function clearReports(){
+function clearReports(hide=true){
  reportSeq++;
+ pageBusy(get('reportContent'),false);
  get('reportContent').replaceChildren();
  get('reportNote').textContent='';
  get('reportChecks').replaceChildren();
  get('reportSearch').value='';
  get('reportCSV').onclick=null;
  get('reportCSV').disabled=true;
- reports.hidden=true;
+ reports.hidden=hide;
 }
 function reportRate(r){
  const eligible=r.present+r.late+r.absent;
@@ -2858,27 +3414,32 @@ async function loadReport(){
  get('reportContent').replaceChildren();get('reportCSV').disabled=true;get('reportCSV').onclick=null;
  get('reportSearch').oninput=null;
  if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)){note.textContent='Choose a valid month.';return}
- note.textContent='Loading report…';
+ note.textContent='';
+ let timeout;
+ pageBusy(get('reportContent'),true);
  try{
-  const res=await client.rpc('lms_reports',{payload:{batch:year,month}});
+  const res=await Promise.race([
+   client.rpc('lms_reports',{payload:{batch:year,month}}),
+   new Promise((_,reject)=>{timeout=setTimeout(()=>reject(Error('Report took too long. Select Refresh to retry.')),15000)})
+  ]);
   if(seq!==reportSeq)return;
   if(res.error?.code==='PGRST202')throw Error('Run reports.sql in Supabase and refresh.');
   renderReport(check(res),month,year);note.textContent='';
- }catch(e){if(seq===reportSeq)note.textContent=e.message}
+ }catch(e){if(seq===reportSeq)note.textContent=e?.message||'Report unavailable. Select Refresh to try again.'}
+ finally{clearTimeout(timeout);if(seq===reportSeq)pageBusy(get('reportContent'),false)}
 }
 get('reportButton').onclick=()=>setPage('reports');
 function openReportPage(){
- clearReports();
+ clearReports(false);
  get('reportTitle').textContent=(staff()?'Reports':'My progress')+' · '+batch()+' A/L';
  get('reportTools').hidden=!staff();
  get('reportSearch').hidden=!staff();
  reportMonth.value=new Date(Date.now()+19800000).toISOString().slice(0,7);
- reports.hidden=false;return loadReport();
+ return loadReport();
 };
 reportMonth.onchange=loadReport;
 get('reportRefresh').onclick=loadReport;
-get('closeReports').onclick=clearReports;
-reports.oncancel=e=>{e.preventDefault();clearReports()};
+get('closeReports').onclick=()=>setPage('feed');
 get('checkClass').onclick=async()=>{
  const year=batch(),token=generation,root=get('reportChecks');
  const button=get('checkClass');button.disabled=true;root.textContent='Checking services…';
@@ -2902,13 +3463,14 @@ const payDialog=get('payDialog'), payBody=get('payBody'), payStatus=get('payStat
 const lkr=value=>'Rs. '+Number(value).toLocaleString('en-LK',{minimumFractionDigits:2,maximumFractionDigits:2});
 let payBusy=false, payYear, payPeriod;
 function resetPayments(){
- if(payDialog.open)payDialog.close();
+ if(!payDialog.hidden)exitTool(payDialog);
  payBody.replaceChildren();
  payStatus.textContent='';
  payLock(false);
 }
 function payLock(flag){
  payBusy=flag;
+ pageBusy(payBody,flag);
  payBody.inert=flag;
  for(const id of ['payMonth','payRefresh','payClose'])get(id).disabled=flag;
 }
@@ -2977,7 +3539,7 @@ async function payRequest(operation='read',fields={},notice='',target){
  const token=generation,month=payMonth.value;
  if(!/^\d{4}-\d{2}$/.test(month)){payStatus.textContent='Choose a month.';return}
  payLock(true);
- payStatus.textContent=operation==='submit'?'Preparing receipt…':'Loading…';
+ payStatus.textContent=operation==='submit'?'Preparing receipt…':operation==='read'?'':'Saving…';
  if(operation==='read')payBody.replaceChildren();
  try{
   if(operation==='submit'){
@@ -3005,12 +3567,11 @@ function openPayments(month){
  payYear=batch();
  get('payTitle').textContent='Payments · '+payYear+' A/L';
  payMonth.value=month||new Date(Date.now()+19800000).toISOString().slice(0,7);
- payDialog.showModal();return payRequest();
+ enterTool(payDialog);return payRequest();
 };
 payMonth.onchange=()=>{if(!payMonth.value)payMonth.value=payPeriod;return payRequest()};
 get('payRefresh').onclick=()=>payRequest();
 get('payClose').onclick=resetPayments;
-payDialog.oncancel=e=>{e.preventDefault();if(!payBusy)resetPayments()};
 function paymentReport(rows){
  const cell=value=>{
   let s=String(value??'');
@@ -3116,19 +3677,18 @@ function closeAttendance(force=false){
  registerData=null;
  pendingMarks.clear();
  attendanceBody.replaceChildren();
- if(attendanceDialog.open)attendanceDialog.close();
+ if(!attendanceDialog.hidden)exitTool(attendanceDialog);
 }
 function allowDiscard(){
  return !pendingMarks.size||confirm('Discard your unsaved attendance marks?');
 }
 get('closeAttendance').onclick=()=>closeAttendance();
 get('stopScanner').onclick=stopScanner;
-attendanceDialog.oncancel=event=>{event.preventDefault();closeAttendance()};
 get('attendance').onclick=()=>{
  reporting=!staff();
- attendanceDialog.showModal();
+ enterTool(attendanceDialog);
  get('attendanceTitle').textContent='Attendance · '+batch()+' A/L';
- loadAttendance('read');
+ return loadAttendance('read');
 };
 async function attendanceRpc(operation,values){
  const result=await client.rpc('lms_attendance',{operation,payload:{batch:batch(),...values}});
@@ -3140,7 +3700,8 @@ async function loadAttendance(operation,values={},notice=''){
  const session=generation;
  attendanceBusy=true;
  attendanceBody.inert=true;
- attendanceStatus.textContent='Loading…';
+ attendanceStatus.textContent=operation==='read'?'':'Saving…';
+ pageBusy(attendanceBody,true);
  stopScanner();
  try{
   let data=await attendanceRpc(operation,values);
@@ -3162,6 +3723,7 @@ async function loadAttendance(operation,values={},notice=''){
   if(!registerData)attendanceBody.replaceChildren(action('Retry',()=>loadAttendance('read')));
   else if(get('attendanceDate'))get('attendanceDate').value=reporting?registerData.day.slice(0,7):registerData.day;
  }finally{
+  pageBusy(attendanceBody,false);
   attendanceBody.inert=false;
   attendanceBusy=false;
  }
@@ -15984,4 +16546,3 @@ drawEmblem();
 </script>
 </body>
 </html>
-
